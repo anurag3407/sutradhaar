@@ -1,0 +1,1466 @@
+{
+  "plant": {
+    "name": "Meghana Petrochemicals Ltd (MPL)",
+    "site": "Meghana Refinery Complex, Odisha, India",
+    "unit": "Crude Distillation Unit 1 (CDU-1) and associated LPG storage",
+    "capacity": "3.0 MMTPA (60,000 BPSD)",
+    "commissioned": "2009-03",
+    "registerRevision": "Rev 14",
+    "registerDate": "2026-05-31",
+    "note": "Synthetic dataset for the Sutradhaar demo. Equipment tags, OEMs and parameters are fictional but follow real refinery conventions (ISA-5.1 tagging, OISD/PESO regulatory framing)."
+  },
+  "generatedBy": "scripts/build-snapshot.ts (deterministic, no LLM)",
+  "stats": {
+    "equipment": 13,
+    "documents": 23,
+    "regulations": 5,
+    "persons": 5,
+    "parameters": 6,
+    "relationships": 137
+  },
+  "nodes": [
+    {
+      "id": "P-101A",
+      "label": "P-101A",
+      "type": "equipment",
+      "name": "Crude Charge Pump A",
+      "criticality": "A",
+      "subtitle": "Centrifugal pump"
+    },
+    {
+      "id": "P-101B",
+      "label": "P-101B",
+      "type": "equipment",
+      "name": "Crude Charge Pump B",
+      "criticality": "A",
+      "subtitle": "Centrifugal pump"
+    },
+    {
+      "id": "E-101",
+      "label": "E-101",
+      "type": "equipment",
+      "name": "Crude / Kerosene Preheat Exchanger",
+      "criticality": "B",
+      "subtitle": "Shell-and-tube heat exchanger"
+    },
+    {
+      "id": "F-101",
+      "label": "F-101",
+      "type": "equipment",
+      "name": "Crude Charge Heater",
+      "criticality": "A",
+      "subtitle": "Fired process heater (furnace)"
+    },
+    {
+      "id": "C-301",
+      "label": "C-301",
+      "type": "equipment",
+      "name": "Atmospheric Distillation Column",
+      "criticality": "A",
+      "subtitle": "Distillation column (trayed)"
+    },
+    {
+      "id": "V-201",
+      "label": "V-201",
+      "type": "equipment",
+      "name": "Pressure Safety Valve on C-301 Overhead",
+      "criticality": "A",
+      "subtitle": "Pressure relief valve (PSV / PRV)"
+    },
+    {
+      "id": "E-201",
+      "label": "E-201",
+      "type": "equipment",
+      "name": "Column Overhead Condenser",
+      "criticality": "B",
+      "subtitle": "Air-cooled / shell-and-tube condenser"
+    },
+    {
+      "id": "V-101",
+      "label": "V-101",
+      "type": "equipment",
+      "name": "Overhead Reflux Drum",
+      "criticality": "B",
+      "subtitle": "Horizontal pressure vessel"
+    },
+    {
+      "id": "P-201A",
+      "label": "P-201A",
+      "type": "equipment",
+      "name": "Reflux Pump A",
+      "criticality": "B",
+      "subtitle": "Centrifugal pump"
+    },
+    {
+      "id": "TK-401",
+      "label": "TK-401",
+      "type": "equipment",
+      "name": "Crude Storage Tank",
+      "criticality": "A",
+      "subtitle": "Floating-roof storage tank"
+    },
+    {
+      "id": "TK-402",
+      "label": "TK-402",
+      "type": "equipment",
+      "name": "LPG Storage (Mounded Bullet)",
+      "criticality": "A",
+      "subtitle": "Mounded pressure storage vessel"
+    },
+    {
+      "id": "K-501",
+      "label": "K-501",
+      "type": "equipment",
+      "name": "LPG Compressor",
+      "criticality": "A",
+      "subtitle": "Reciprocating compressor"
+    },
+    {
+      "id": "P-401A",
+      "label": "P-401A",
+      "type": "equipment",
+      "name": "LPG Transfer Pump A",
+      "criticality": "A",
+      "subtitle": "Centrifugal pump (LPG service)"
+    },
+    {
+      "id": "R. K. Sharma",
+      "label": "R. K. Sharma",
+      "type": "person",
+      "subtitle": "Senior Rotating Equipment Engineer (retired 2025-04)"
+    },
+    {
+      "id": "Ravi Patnaik",
+      "label": "Ravi Patnaik",
+      "type": "person",
+      "subtitle": "Field Maintenance Technician, CDU-1"
+    },
+    {
+      "id": "A. Nair",
+      "label": "A. Nair",
+      "type": "person",
+      "subtitle": "Mechanical Inspector"
+    },
+    {
+      "id": "S. Banerjee",
+      "label": "S. Banerjee",
+      "type": "person",
+      "subtitle": "Operations Shift In-charge, CDU-1"
+    },
+    {
+      "id": "P. Deshmukh",
+      "label": "P. Deshmukh",
+      "type": "person",
+      "subtitle": "Safety & Compliance Officer (PESO/OISD liaison)"
+    },
+    {
+      "id": "OISD-STD-132",
+      "label": "OISD-STD-132",
+      "type": "regulation",
+      "subtitle": "Inspection of Pressure Relieving Devices"
+    },
+    {
+      "id": "OISD-STD-119",
+      "label": "OISD-STD-119",
+      "type": "regulation",
+      "subtitle": "Inspection/Maintenance of Rotating Equipment"
+    },
+    {
+      "id": "OISD-STD-150",
+      "label": "OISD-STD-150",
+      "type": "regulation",
+      "subtitle": "LPG Storage & Handling"
+    },
+    {
+      "id": "PESO-SMPV(U)",
+      "label": "PESO-SMPV(U)",
+      "type": "regulation",
+      "subtitle": "PESO SMPV(U) Rules — Pressurised LPG Storage"
+    },
+    {
+      "id": "FACTORY-ACT-1948",
+      "label": "FACTORY-ACT-1948",
+      "type": "regulation",
+      "subtitle": "The Factories Act, 1948 — Pressure Plant"
+    },
+    {
+      "id": "V-201 · set pressure",
+      "label": "3.85 barg",
+      "type": "parameter",
+      "name": "set pressure",
+      "value": "3.85",
+      "unit": "barg",
+      "subtitle": "V-201 set pressure"
+    },
+    {
+      "id": "C-301 · design pressure",
+      "label": "3.5 barg",
+      "type": "parameter",
+      "name": "design pressure",
+      "value": "3.5",
+      "unit": "barg",
+      "subtitle": "C-301 design pressure"
+    },
+    {
+      "id": "P-101A · rated flow",
+      "label": "410 m³/h",
+      "type": "parameter",
+      "name": "rated flow",
+      "value": "410",
+      "unit": "m³/h",
+      "subtitle": "P-101A rated flow"
+    },
+    {
+      "id": "P-101A · min continuous flow",
+      "label": "120 m³/h",
+      "type": "parameter",
+      "name": "min continuous flow",
+      "value": "120",
+      "unit": "m³/h",
+      "subtitle": "P-101A min continuous flow"
+    },
+    {
+      "id": "TK-402 · design pressure",
+      "label": "17.5 barg",
+      "type": "parameter",
+      "name": "design pressure",
+      "value": "17.5",
+      "unit": "barg",
+      "subtitle": "TK-402 design pressure"
+    },
+    {
+      "id": "K-501 · design pressure",
+      "label": "18 barg",
+      "type": "parameter",
+      "name": "design pressure",
+      "value": "18",
+      "unit": "barg",
+      "subtitle": "K-501 design pressure"
+    },
+    {
+      "id": "equipment-register",
+      "label": "equipment-register",
+      "type": "document",
+      "docType": "register",
+      "subtitle": "CDU-1 Equipment Register"
+    },
+    {
+      "id": "INC-2022-002",
+      "label": "INC-2022-002",
+      "type": "document",
+      "docType": "incident",
+      "subtitle": "Incident Report INC-2022-002"
+    },
+    {
+      "id": "NM-2019-014",
+      "label": "NM-2019-014",
+      "type": "document",
+      "docType": "incident",
+      "subtitle": "Near-Miss Report NM-2019-014"
+    },
+    {
+      "id": "NM-2021-007",
+      "label": "NM-2021-007",
+      "type": "document",
+      "docType": "incident",
+      "subtitle": "Near-Miss Report NM-2021-007"
+    },
+    {
+      "id": "INSP-PSV-2023-021",
+      "label": "INSP-PSV-2023-021",
+      "type": "document",
+      "docType": "inspection",
+      "subtitle": "Pressure Relief Device Inspection Record INSP-PSV-2023-021"
+    },
+    {
+      "id": "INSP-TK-2024-003",
+      "label": "INSP-TK-2024-003",
+      "type": "document",
+      "docType": "inspection",
+      "subtitle": "Pressure Vessel Inspection Report INSP-TK-2024-003"
+    },
+    {
+      "id": "INSP-VIB-2025-009",
+      "label": "INSP-VIB-2025-009",
+      "type": "document",
+      "docType": "inspection",
+      "subtitle": "Vibration Analysis Report INSP-VIB-2025-009"
+    },
+    {
+      "id": "MAN-PUMP-HXP200",
+      "label": "MAN-PUMP-HXP200",
+      "type": "document",
+      "docType": "manual",
+      "subtitle": "OEM Manual Excerpt — Kirana Pumps HXP-200 Centrifugal Pump"
+    },
+    {
+      "id": "PID-CDU-101",
+      "label": "PID-CDU-101",
+      "type": "document",
+      "docType": "pid",
+      "subtitle": "P&ID — Crude Charge System (Sheet PID-CDU-101)"
+    },
+    {
+      "id": "PID-CDU-301",
+      "label": "PID-CDU-301",
+      "type": "document",
+      "docType": "pid",
+      "subtitle": "P&ID — Atmospheric Column & Overhead (Sheet PID-CDU-301)"
+    },
+    {
+      "id": "PID-LPG-401",
+      "label": "PID-LPG-401",
+      "type": "document",
+      "docType": "pid",
+      "subtitle": "P&ID — LPG Storage & Dispatch (Sheet PID-LPG-401)"
+    },
+    {
+      "id": "plant-overview",
+      "label": "plant-overview",
+      "type": "document",
+      "docType": "overview",
+      "subtitle": "Meghana Petrochemicals Ltd — CDU-1 Plant Overview"
+    },
+    {
+      "id": "SOP-OP-003",
+      "label": "SOP-OP-003",
+      "type": "document",
+      "docType": "sop",
+      "subtitle": "SOP-OP-003 — Atmospheric Column C-301 Start-up and Rate Change"
+    },
+    {
+      "id": "SOP-OP-014",
+      "label": "SOP-OP-014",
+      "type": "document",
+      "docType": "sop",
+      "subtitle": "SOP-OP-014 — Crude Charge Pump Start-up and Changeover (P-101A/B)"
+    },
+    {
+      "id": "WO-2023-1187",
+      "label": "WO-2023-1187",
+      "type": "document",
+      "docType": "work_order",
+      "subtitle": "Maintenance Work Order WO-2023-1187"
+    },
+    {
+      "id": "WO-2024-0312",
+      "label": "WO-2024-0312",
+      "type": "document",
+      "docType": "work_order",
+      "subtitle": "Maintenance Work Order WO-2024-0312"
+    },
+    {
+      "id": "WO-2024-0501",
+      "label": "WO-2024-0501",
+      "type": "document",
+      "docType": "work_order",
+      "subtitle": "Maintenance Work Order WO-2024-0501"
+    },
+    {
+      "id": "WO-2025-0042",
+      "label": "WO-2025-0042",
+      "type": "document",
+      "docType": "work_order",
+      "subtitle": "Maintenance Work Order WO-2025-0042"
+    }
+  ],
+  "edges": [
+    {
+      "source": "P-101B",
+      "target": "P-101A",
+      "type": "STANDBY_OF"
+    },
+    {
+      "source": "V-201",
+      "target": "C-301",
+      "type": "PROTECTS"
+    },
+    {
+      "source": "TK-401",
+      "target": "P-101A",
+      "type": "FEEDS"
+    },
+    {
+      "source": "TK-401",
+      "target": "P-101B",
+      "type": "FEEDS"
+    },
+    {
+      "source": "P-101A",
+      "target": "E-101",
+      "type": "FEEDS"
+    },
+    {
+      "source": "P-101B",
+      "target": "E-101",
+      "type": "FEEDS"
+    },
+    {
+      "source": "E-101",
+      "target": "F-101",
+      "type": "FEEDS"
+    },
+    {
+      "source": "F-101",
+      "target": "C-301",
+      "type": "FEEDS"
+    },
+    {
+      "source": "C-301",
+      "target": "E-201",
+      "type": "FEEDS"
+    },
+    {
+      "source": "E-201",
+      "target": "V-101",
+      "type": "FEEDS"
+    },
+    {
+      "source": "V-101",
+      "target": "P-201A",
+      "type": "FEEDS"
+    },
+    {
+      "source": "P-201A",
+      "target": "C-301",
+      "type": "FEEDS"
+    },
+    {
+      "source": "TK-402",
+      "target": "K-501",
+      "type": "FEEDS"
+    },
+    {
+      "source": "TK-402",
+      "target": "P-401A",
+      "type": "FEEDS"
+    },
+    {
+      "source": "V-201",
+      "target": "V-201 · set pressure",
+      "type": "HAS_PARAMETER"
+    },
+    {
+      "source": "C-301",
+      "target": "C-301 · design pressure",
+      "type": "HAS_PARAMETER"
+    },
+    {
+      "source": "P-101A",
+      "target": "P-101A · rated flow",
+      "type": "HAS_PARAMETER"
+    },
+    {
+      "source": "P-101A",
+      "target": "P-101A · min continuous flow",
+      "type": "HAS_PARAMETER"
+    },
+    {
+      "source": "TK-402",
+      "target": "TK-402 · design pressure",
+      "type": "HAS_PARAMETER"
+    },
+    {
+      "source": "K-501",
+      "target": "K-501 · design pressure",
+      "type": "HAS_PARAMETER"
+    },
+    {
+      "source": "equipment-register",
+      "target": "P-101A",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "equipment-register",
+      "target": "P-101B",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "equipment-register",
+      "target": "E-101",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "equipment-register",
+      "target": "F-101",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "equipment-register",
+      "target": "C-301",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "equipment-register",
+      "target": "V-201",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "equipment-register",
+      "target": "E-201",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "equipment-register",
+      "target": "V-101",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "equipment-register",
+      "target": "P-201A",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "equipment-register",
+      "target": "TK-401",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "equipment-register",
+      "target": "TK-402",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "equipment-register",
+      "target": "K-501",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "equipment-register",
+      "target": "P-401A",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "equipment-register",
+      "target": "R. K. Sharma",
+      "type": "INVOLVES"
+    },
+    {
+      "source": "equipment-register",
+      "target": "Ravi Patnaik",
+      "type": "INVOLVES"
+    },
+    {
+      "source": "equipment-register",
+      "target": "A. Nair",
+      "type": "INVOLVES"
+    },
+    {
+      "source": "equipment-register",
+      "target": "S. Banerjee",
+      "type": "INVOLVES"
+    },
+    {
+      "source": "equipment-register",
+      "target": "P. Deshmukh",
+      "type": "INVOLVES"
+    },
+    {
+      "source": "INC-2022-002",
+      "target": "C-301",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "INC-2022-002",
+      "target": "V-201",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "INC-2022-002",
+      "target": "S. Banerjee",
+      "type": "INVOLVES"
+    },
+    {
+      "source": "NM-2019-014",
+      "target": "P-101A",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "NM-2019-014",
+      "target": "R. K. Sharma",
+      "type": "INVOLVES"
+    },
+    {
+      "source": "NM-2019-014",
+      "target": "OISD-STD-119",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "NM-2021-007",
+      "target": "TK-402",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "NM-2021-007",
+      "target": "P-401A",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "NM-2021-007",
+      "target": "P. Deshmukh",
+      "type": "INVOLVES"
+    },
+    {
+      "source": "NM-2021-007",
+      "target": "OISD-STD-150",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "NM-2021-007",
+      "target": "PESO-SMPV(U)",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "INSP-PSV-2023-021",
+      "target": "C-301",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "INSP-PSV-2023-021",
+      "target": "V-201",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "INSP-PSV-2023-021",
+      "target": "A. Nair",
+      "type": "INVOLVES"
+    },
+    {
+      "source": "INSP-PSV-2023-021",
+      "target": "OISD-STD-132",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "INSP-PSV-2023-021",
+      "target": "FACTORY-ACT-1948",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "INSP-TK-2024-003",
+      "target": "V-201",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "INSP-TK-2024-003",
+      "target": "TK-402",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "INSP-TK-2024-003",
+      "target": "A. Nair",
+      "type": "INVOLVES"
+    },
+    {
+      "source": "INSP-TK-2024-003",
+      "target": "OISD-STD-150",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "INSP-TK-2024-003",
+      "target": "PESO-SMPV(U)",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "INSP-TK-2024-003",
+      "target": "FACTORY-ACT-1948",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "INSP-VIB-2025-009",
+      "target": "P-101A",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "INSP-VIB-2025-009",
+      "target": "A. Nair",
+      "type": "INVOLVES"
+    },
+    {
+      "source": "MAN-PUMP-HXP200",
+      "target": "P-101A",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "MAN-PUMP-HXP200",
+      "target": "P-101B",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "MAN-PUMP-HXP200",
+      "target": "OISD-STD-119",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "PID-CDU-101",
+      "target": "P-101A",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "PID-CDU-101",
+      "target": "P-101B",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "PID-CDU-101",
+      "target": "E-101",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "PID-CDU-101",
+      "target": "TK-401",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "PID-CDU-301",
+      "target": "C-301",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "PID-CDU-301",
+      "target": "V-201",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "PID-CDU-301",
+      "target": "E-201",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "PID-CDU-301",
+      "target": "V-101",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "PID-CDU-301",
+      "target": "P-201A",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "PID-CDU-301",
+      "target": "OISD-STD-132",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "PID-CDU-301",
+      "target": "FACTORY-ACT-1948",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "PID-LPG-401",
+      "target": "TK-402",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "PID-LPG-401",
+      "target": "K-501",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "PID-LPG-401",
+      "target": "P-401A",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "PID-LPG-401",
+      "target": "OISD-STD-150",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "PID-LPG-401",
+      "target": "PESO-SMPV(U)",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "PID-LPG-401",
+      "target": "FACTORY-ACT-1948",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "plant-overview",
+      "target": "P-101A",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "plant-overview",
+      "target": "P-101B",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "plant-overview",
+      "target": "E-101",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "plant-overview",
+      "target": "F-101",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "plant-overview",
+      "target": "C-301",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "plant-overview",
+      "target": "V-201",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "plant-overview",
+      "target": "E-201",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "plant-overview",
+      "target": "V-101",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "plant-overview",
+      "target": "P-201A",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "plant-overview",
+      "target": "TK-401",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "plant-overview",
+      "target": "TK-402",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "plant-overview",
+      "target": "K-501",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "plant-overview",
+      "target": "P-401A",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "plant-overview",
+      "target": "R. K. Sharma",
+      "type": "INVOLVES"
+    },
+    {
+      "source": "plant-overview",
+      "target": "PESO-SMPV(U)",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "plant-overview",
+      "target": "FACTORY-ACT-1948",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "FACTORY-ACT-1948",
+      "target": "C-301",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "FACTORY-ACT-1948",
+      "target": "V-201",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "FACTORY-ACT-1948",
+      "target": "TK-402",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "OISD-STD-119",
+      "target": "P-101A",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "OISD-STD-132",
+      "target": "V-201",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "OISD-STD-150",
+      "target": "TK-402",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "PESO-SMPV(U)",
+      "target": "TK-402",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "SOP-OP-003",
+      "target": "F-101",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "SOP-OP-003",
+      "target": "C-301",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "SOP-OP-003",
+      "target": "V-201",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "SOP-OP-003",
+      "target": "E-201",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "SOP-OP-003",
+      "target": "V-101",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "SOP-OP-003",
+      "target": "P-201A",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "SOP-OP-003",
+      "target": "OISD-STD-132",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "SOP-OP-014",
+      "target": "P-101A",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "SOP-OP-014",
+      "target": "P-101B",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "SOP-OP-014",
+      "target": "TK-401",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "SOP-OP-014",
+      "target": "R. K. Sharma",
+      "type": "INVOLVES"
+    },
+    {
+      "source": "WO-2023-1187",
+      "target": "P-101A",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "WO-2023-1187",
+      "target": "P-101B",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "WO-2023-1187",
+      "target": "R. K. Sharma",
+      "type": "INVOLVES"
+    },
+    {
+      "source": "WO-2023-1187",
+      "target": "S. Banerjee",
+      "type": "INVOLVES"
+    },
+    {
+      "source": "WO-2024-0312",
+      "target": "P-101A",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "WO-2024-0312",
+      "target": "P-101B",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "WO-2024-0312",
+      "target": "TK-401",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "WO-2024-0312",
+      "target": "R. K. Sharma",
+      "type": "INVOLVES"
+    },
+    {
+      "source": "WO-2024-0312",
+      "target": "Ravi Patnaik",
+      "type": "INVOLVES"
+    },
+    {
+      "source": "WO-2024-0312",
+      "target": "OISD-STD-119",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "WO-2024-0501",
+      "target": "C-301",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "WO-2024-0501",
+      "target": "V-201",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "WO-2024-0501",
+      "target": "A. Nair",
+      "type": "INVOLVES"
+    },
+    {
+      "source": "WO-2024-0501",
+      "target": "P. Deshmukh",
+      "type": "INVOLVES"
+    },
+    {
+      "source": "WO-2024-0501",
+      "target": "OISD-STD-132",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "WO-2024-0501",
+      "target": "FACTORY-ACT-1948",
+      "type": "REFERENCES"
+    },
+    {
+      "source": "WO-2025-0042",
+      "target": "P-101A",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "WO-2025-0042",
+      "target": "TK-401",
+      "type": "MENTIONS"
+    },
+    {
+      "source": "WO-2025-0042",
+      "target": "R. K. Sharma",
+      "type": "INVOLVES"
+    },
+    {
+      "source": "WO-2025-0042",
+      "target": "A. Nair",
+      "type": "INVOLVES"
+    },
+    {
+      "source": "WO-2025-0042",
+      "target": "S. Banerjee",
+      "type": "INVOLVES"
+    }
+  ],
+  "docs": [
+    {
+      "docId": "equipment-register",
+      "docType": "register",
+      "title": "Meghana CDU-1 — Master Equipment Register",
+      "text": "{\n  \"plant\": {\n    \"name\": \"Meghana Petrochemicals Ltd (MPL)\",\n    \"site\": \"Meghana Refinery Complex, Odisha, India\",\n    \"unit\": \"Crude Distillation Unit 1 (CDU-1) and associated LPG storage\",\n    \"capacity\": \"3.0 MMTPA (60,000 BPSD)\",\n    \"commissioned\": \"2009-03\",\n    \"registerRevision\": \"Rev 14\",\n    \"registerDate\": \"2026-05-31\",\n    \"note\": \"Synthetic dataset for the Sutradhaar demo. Equipment tags, OEMs and parameters are fictional but follow real refinery conventions (ISA-5.1 tagging, OISD/PESO regulatory framing).\"\n  },\n  \"equipment\": [\n    {\n      \"tag\": \"P-101A\",\n      \"name\": \"Crude Charge Pump A\",\n      \"type\": \"Centrifugal pump\",\n      \"service\": \"Pumps crude from TK-401 through preheat train E-101/E-102 to charge heater F-101\",\n      \"criticality\": \"A\",\n      \"oem\": \"Kirana Pumps Pvt Ltd\",\n      \"model\": \"HXP-200\",\n      \"designFlow_m3h\": 410,\n      \"designHead_m\": 185,\n      \"designPressure_barg\": 24,\n      \"designTemp_C\": 150,\n      \"motor_kW\": 315,\n      \"sealType\": \"Single mechanical seal, API Plan 11\",\n      \"material\": \"CA6NM casing, 12Cr impeller\",\n      \"installDate\": \"2009-01-18\",\n      \"area\": \"Pump house, CDU-1 battery limit\",\n      \"pidRef\": \"PID-CDU-101\",\n      \"parentSystem\": \"Crude charge system\",\n      \"standbyOf\": null,\n      \"redundancy\": \"P-101B (installed spare)\"\n    },\n    {\n      \"tag\": \"P-101B\",\n      \"name\": \"Crude Charge Pump B\",\n      \"type\": \"Centrifugal pump\",\n      \"service\": \"Installed standby for P-101A\",\n      \"criticality\": \"A\",\n      \"oem\": \"Kirana Pumps Pvt Ltd\",\n      \"model\": \"HXP-200\",\n      \"designFlow_m3h\": 410,\n      \"designHead_m\": 185,\n      \"designPressure_barg\": 24,\n      \"designTemp_C\": 150,\n      \"motor_kW\": 315,\n      \"sealType\": \"Single mechanical seal, API Plan 11\",\n      \"material\": \"CA6NM casing, 12Cr impeller\",\n      \"installDate\": \"2009-01-18\",\n      \"area\": \"Pump house, CDU-1 battery limit\",\n      \"pidRef\": \"PID-CDU-101\",\n      \"parentSystem\": \"Crude charge system\",\n      \"standbyOf\": \"P-101A\",\n      \"redundancy\": \"P-101A\"\n    },\n    {\n      \"tag\": \"E-101\",\n      \"name\": \"Crude / Kerosene Preheat Exchanger\",\n      \"type\": \"Shell-and-tube heat exchanger\",\n      \"service\": \"Preheats crude on shell side against kerosene product on tube side\",\n      \"criticality\": \"B\",\n      \"oem\": \"Godavari Heat Transfer Ltd\",\n      \"model\": \"BEM-1200\",\n      \"designPressure_barg\": 28,\n      \"designTemp_C\": 220,\n      \"material\": \"Carbon steel shell, SS316 tubes\",\n      \"installDate\": \"2009-01-22\",\n      \"area\": \"Preheat train, CDU-1\",\n      \"pidRef\": \"PID-CDU-101\",\n      \"parentSystem\": \"Crude preheat train\"\n    },\n    {\n      \"tag\": \"F-101\",\n      \"name\": \"Crude Charge Heater\",\n      \"type\": \"Fired process heater (furnace)\",\n      \"service\": \"Heats crude charge to ~360 C before atmospheric column C-301\",\n      \"criticality\": \"A\",\n      \"oem\": \"Vindhya Fired Heaters Ltd\",\n      \"model\": \"VFH-Cabin-40\",\n      \"duty_MMkcalhr\": 38,\n      \"designTemp_C\": 400,\n      \"fuel\": \"Refinery fuel gas + fuel oil\",\n      \"installDate\": \"2009-02-02\",\n      \"area\": \"CDU-1 heater bay\",\n      \"pidRef\": \"PID-CDU-201\",\n      \"parentSystem\": \"Crude charge system\"\n    },\n    {\n      \"tag\": \"C-301\",\n      \"name\": \"Atmospheric Distillation Column\",\n      \"type\": \"Distillation column (trayed)\",\n      \"service\": \"Fractionates crude into naphtha, kerosene, diesel and reduced crude\",\n      \"criticality\": \"A\",\n      \"oem\": \"Meghana Fabrication Works\",\n      \"model\": \"ADC-3000\",\n      \"designPressure_barg\": 3.5,\n      \"designTemp_C\": 380,\n      \"diameter_m\": 5.2,\n      \"trays\": 42,\n      \"material\": \"Carbon steel with SS410 cladding upper section\",\n      \"installDate\": \"2008-11-30\",\n      \"area\": \"CDU-1 main structure\",\n      \"pidRef\": \"PID-CDU-301\",\n      \"parentSystem\": \"Atmospheric distillation\",\n      \"protectedBy\": \"V-201\"\n    },\n    {\n      \"tag\": \"V-201\",\n      \"name\": \"Pressure Safety Valve on C-301 Overhead\",\n      \"type\": \"Pressure relief valve (PSV / PRV)\",\n      \"service\": \"Overpressure protection for atmospheric column C-301\",\n      \"criticality\": \"A\",\n      \"oem\": \"Aravalli Safety Valves Ltd\",\n      \"model\": \"API526-6Q8\",\n      \"setPressure_barg\": 3.85,\n      \"orifice\": \"Q\",\n      \"inletSize\": \"6 in\",\n      \"outletSize\": \"8 in\",\n      \"material\": \"WCB body, 316 trim\",\n      \"installDate\": \"2009-01-05\",\n      \"area\": \"C-301 overhead platform\",\n      \"pidRef\": \"PID-CDU-301\",\n      \"parentSystem\": \"Atmospheric distillation\",\n      \"protects\": \"C-301\",\n      \"statutoryInspectionIntervalMonths\": 24\n    },\n    {\n      \"tag\": \"E-201\",\n      \"name\": \"Column Overhead Condenser\",\n      \"type\": \"Air-cooled / shell-and-tube condenser\",\n      \"service\": \"Condenses C-301 overhead vapour to reflux drum V-101\",\n      \"criticality\": \"B\",\n      \"oem\": \"Godavari Heat Transfer Ltd\",\n      \"model\": \"AC-2400\",\n      \"designPressure_barg\": 4,\n      \"designTemp_C\": 150,\n      \"installDate\": \"2009-01-25\",\n      \"area\": \"CDU-1 overhead\",\n      \"pidRef\": \"PID-CDU-301\",\n      \"parentSystem\": \"Atmospheric distillation\"\n    },\n    {\n      \"tag\": \"V-101\",\n      \"name\": \"Overhead Reflux Drum\",\n      \"type\": \"Horizontal pressure vessel\",\n      \"service\": \"Collects condensed overhead; feeds reflux pumps P-201\",\n      \"criticality\": \"B\",\n      \"oem\": \"Meghana Fabrication Works\",\n      \"model\": \"HD-1800\",\n      \"designPressure_barg\": 7,\n      \"designTemp_C\": 120,\n      \"installDate\": \"2009-01-10\",\n      \"area\": \"CDU-1 overhead\",\n      \"pidRef\": \"PID-CDU-301\",\n      \"parentSystem\": \"Atmospheric distillation\"\n    },\n    {\n      \"tag\": \"P-201A\",\n      \"name\": \"Reflux Pump A\",\n      \"type\": \"Centrifugal pump\",\n      \"service\": \"Returns reflux from V-101 to C-301 top tray\",\n      \"criticality\": \"B\",\n      \"oem\": \"Kirana Pumps Pvt Ltd\",\n      \"model\": \"HXP-080\",\n      \"designFlow_m3h\": 120,\n      \"designHead_m\": 95,\n      \"installDate\": \"2009-01-18\",\n      \"area\": \"Pump house, CDU-1\",\n      \"pidRef\": \"PID-CDU-301\",\n      \"parentSystem\": \"Atmospheric distillation\",\n      \"redundancy\": \"P-201B\"\n    },\n    {\n      \"tag\": \"TK-401\",\n      \"name\": \"Crude Storage Tank\",\n      \"type\": \"Floating-roof storage tank\",\n      \"service\": \"Crude feedstock storage upstream of P-101\",\n      \"criticality\": \"A\",\n      \"oem\": \"Meghana Fabrication Works\",\n      \"capacity_m3\": 30000,\n      \"designCode\": \"API 650\",\n      \"installDate\": \"2008-09-12\",\n      \"area\": \"Crude tank farm\",\n      \"pidRef\": \"PID-CDU-101\",\n      \"parentSystem\": \"Crude charge system\"\n    },\n    {\n      \"tag\": \"TK-402\",\n      \"name\": \"LPG Storage (Mounded Bullet)\",\n      \"type\": \"Mounded pressure storage vessel\",\n      \"service\": \"Stores LPG product before bottling/dispatch\",\n      \"criticality\": \"A\",\n      \"oem\": \"Aravalli Pressure Vessels Ltd\",\n      \"capacity_m3\": 1500,\n      \"designPressure_barg\": 17.5,\n      \"designCode\": \"ASME Sec VIII Div 1; PESO SMPV(U) Rules\",\n      \"installDate\": \"2010-06-20\",\n      \"area\": \"LPG storage area\",\n      \"pidRef\": \"PID-LPG-401\",\n      \"parentSystem\": \"LPG storage and dispatch\",\n      \"statutoryAuthority\": \"PESO\"\n    },\n    {\n      \"tag\": \"K-501\",\n      \"name\": \"LPG Compressor\",\n      \"type\": \"Reciprocating compressor\",\n      \"service\": \"Compresses LPG vapour for transfer / vapour recovery\",\n      \"criticality\": \"A\",\n      \"oem\": \"Satpura Compressors Ltd\",\n      \"model\": \"RC-2S-250\",\n      \"designPressure_barg\": 18,\n      \"installDate\": \"2010-07-02\",\n      \"area\": \"LPG storage area\",\n      \"pidRef\": \"PID-LPG-401\",\n      \"parentSystem\": \"LPG storage and dispatch\"\n    },\n    {\n      \"tag\": \"P-401A\",\n      \"name\": \"LPG Transfer Pump A\",\n      \"type\": \"Centrifugal pump (LPG service)\",\n      \"service\": \"Transfers LPG from TK-402 to bottling/dispatch\",\n      \"criticality\": \"A\",\n      \"oem\": \"Kirana Pumps Pvt Ltd\",\n      \"model\": \"HXP-LPG-060\",\n      \"designFlow_m3h\": 80,\n      \"installDate\": \"2010-07-05\",\n      \"area\": \"LPG storage area\",\n      \"pidRef\": \"PID-LPG-401\",\n      \"parentSystem\": \"LPG storage and dispatch\",\n      \"redundancy\": \"P-401B\"\n    }\n  ],\n  \"personnel\": [\n    {\"name\": \"R. K. Sharma\", \"role\": \"Senior Rotating Equipment Engineer (retired 2025-04)\", \"note\": \"30 years on CDU-1 rotating equipment; tacit expert on P-101 behaviour\"},\n    {\"name\": \"Ravi Patnaik\", \"role\": \"Field Maintenance Technician, CDU-1\"},\n    {\"name\": \"A. Nair\", \"role\": \"Mechanical Inspector\"},\n    {\"name\": \"S. Banerjee\", \"role\": \"Operations Shift In-charge, CDU-1\"},\n    {\"name\": \"P. Deshmukh\", \"role\": \"Safety & Compliance Officer (PESO/OISD liaison)\"}\n  ]\n}\n",
+      "equipmentTags": [
+        "P-101A",
+        "P-101B",
+        "E-101",
+        "F-101",
+        "C-301",
+        "V-201",
+        "E-201",
+        "V-101",
+        "P-201A",
+        "TK-401",
+        "TK-402",
+        "K-501",
+        "P-401A"
+      ],
+      "regulationCodes": [],
+      "persons": [
+        "R. K. Sharma",
+        "Ravi Patnaik",
+        "A. Nair",
+        "S. Banerjee",
+        "P. Deshmukh"
+      ],
+      "path": "equipment-register.json"
+    },
+    {
+      "docId": "INC-2022-002",
+      "docType": "incident",
+      "title": "Incident Report INC-2022-002",
+      "text": "# Incident Report INC-2022-002\n\n**Classification:** Process incident (unit upset) | **Actual severity:** Medium (no injury, no release)\n**Equipment Tag:** C-301 | **Equipment:** Atmospheric Distillation Column\n**Date/Time:** 2022-04-21, 14:05 | **Reported by:** S. Banerjee (Shift In-charge)\n**Investigated by:** Process Engineering\n**Area:** CDU-1 main structure\n\n## What happened\nC-301 experienced column flooding following a rapid feed-rate increase combined with a reflux control issue (LT-3010 / reflux pump swing). Column differential pressure rose sharply; overhead pressure approached the high-pressure alarm (PAH-3001) but **did not reach the V-201 relief set point (3.85 barg)** — relief valve V-201 did not lift. Product off-spec for ~2 hours; throughput cut to recover.\n\n## Immediate cause\nHydraulic flooding from feed/reflux imbalance during a rate change.\n\n## Root causes\n1. Feed rate increased faster than reflux system could respond.\n2. Operator response delayed by unclear startup/rate-change guidance.\n\n## Actions\n- Reinforce rate-change limits and reflux control in SOP-OP-003.\n- Verify V-201 protection remains adequate (confirmed; relief not challenged this event).\n\n## Significance\nConfirms the protective relationship **V-201 protects C-301**, and that overpressure protection integrity (PSV certification, see INSP-PSV-2023-021 / WO-2024-0501) is essential even though this particular upset stayed below set pressure.\n\n**Related:** C-301, V-201, SOP-OP-003, PID-CDU-301, INSP-PSV-2023-021.\n",
+      "equipmentTags": [
+        "C-301",
+        "V-201"
+      ],
+      "regulationCodes": [],
+      "persons": [
+        "S. Banerjee"
+      ],
+      "path": "incidents/INC-2022-002.md"
+    },
+    {
+      "docId": "NM-2019-014",
+      "docType": "incident",
+      "title": "Near-Miss Report NM-2019-014",
+      "text": "# Near-Miss Report NM-2019-014\n\n**Classification:** Near-miss (potential Loss of Primary Containment) | **Severity potential:** High\n**Equipment Tag:** P-101A | **Equipment:** Crude Charge Pump A\n**Date/Time:** 2019-06-07, 03:40 (night shift) | **Reported by:** night-shift field operator\n**Investigated by:** R. K. Sharma (Sr. Rotating Equipment Engineer) + Safety\n**Area:** CDU-1 pump house\n\n## What happened\nDuring a crude tank changeover on night shift, P-101A suction pressure dipped sharply. The pump briefly cavitated/ran dry, the mechanical seal failed, and crude sprayed from the seal, producing a hydrocarbon mist (gas detection peaked ~18% LEL locally). The running pump tripped on low-low suction (PSLL-1011). No ignition occurred and no injury resulted — hence near-miss — but an ignition source could have caused a serious fire.\n\n## Immediate cause\nMechanical seal failure due to **dry-running during a suction-pressure transient** at tank changeover.\n\n## Root causes\n1. **Changeover executed too quickly at night**, starving pump suction (procedure did not specify a slow, staged changeover).\n2. **Minimum-flow / suction protection** did not prevent the transient.\n3. **Tacit knowledge dependency** — the safe way to do changeover on P-101A was understood by experienced engineers (notably R. K. Sharma) but **not written into SOP-OP-014**.\n\n## Lessons learned / actions (2019)\n- Brief operators on slow changeover for P-101A.\n- (Open at the time) update SOP-OP-014 to formalise the slow-changeover sequence — *this action was not fully closed; the same mechanism recurred in 2024 (WO-2024-0312) and 2025 (WO-2025-0042).*\n\n## Significance for knowledge intelligence\nThis near-miss is the earliest documented instance of the **suction-transient → seal/trip** failure pattern on P-101A. A system that linked NM-2019-014 to the later work orders would have flagged a recurring, preventable pattern years earlier — and would proactively warn before the next changeover.\n\n**Related:** P-101A, SOP-OP-014, WO-2024-0312, WO-2025-0042, INSP-VIB-2025-009, PID-CDU-101, OISD-STD-119.\n",
+      "equipmentTags": [
+        "P-101A"
+      ],
+      "regulationCodes": [
+        "OISD-STD-119"
+      ],
+      "persons": [
+        "R. K. Sharma"
+      ],
+      "path": "incidents/NM-2019-014.md"
+    },
+    {
+      "docId": "NM-2021-007",
+      "docType": "incident",
+      "title": "Near-Miss Report NM-2021-007",
+      "text": "# Near-Miss Report NM-2021-007\n\n**Classification:** Near-miss (LPG release) | **Severity potential:** High\n**Equipment Tag:** TK-402 / P-401A | **Equipment:** LPG storage & transfer\n**Date/Time:** 2021-09-15, 11:20 | **Reported by:** LPG area operator\n**Investigated by:** P. Deshmukh (Safety & Compliance) + Mechanical\n**Area:** LPG storage area\n\n## What happened\nDuring LPG transfer from TK-402, a flange on the P-401A discharge line (6\"-LG-4002) developed a slow LPG leak; the area gas detector (GD-4021) alarmed at 20% LEL. Transfer was stopped, the pump isolated, and the area evacuated and isolated. No ignition, no injury. The thermal/fire valve (TSV-4031) was confirmed functional during the follow-up.\n\n## Immediate cause\nFlange gasket failure on LPG discharge line due to gasket ageing and incorrect bolt torque after a prior maintenance job.\n\n## Root causes\n1. Flange make-up not torqued to spec after maintenance (no torque record).\n2. Gasket past recommended service life.\n3. Inspection of LPG-area small-bore/flange joints not on a defined schedule.\n\n## Actions\n- Implement controlled flange-joint management (torque records, gasket register) in LPG area.\n- Add LPG-area flange integrity to the inspection programme.\n- Reconfirm gas-detector coverage and response (links to PESO/OISD LPG storage requirements).\n\n## Significance\nDemonstrates LPG-area containment risk and the value of linking inspection scheduling to PESO/OISD requirements (see INSP-TK-2024-003, OISD-STD-150).\n\n**Related:** TK-402, P-401A, PID-LPG-401, INSP-TK-2024-003, PESO SMPV(U) Rules, OISD-STD-150.\n",
+      "equipmentTags": [
+        "TK-402",
+        "P-401A"
+      ],
+      "regulationCodes": [
+        "OISD-STD-150",
+        "PESO-SMPV(U)"
+      ],
+      "persons": [
+        "P. Deshmukh"
+      ],
+      "path": "incidents/NM-2021-007.md"
+    },
+    {
+      "docId": "INSP-PSV-2023-021",
+      "docType": "inspection",
+      "title": "Pressure Relief Device Inspection Record INSP-PSV-2023-021",
+      "text": "# Pressure Relief Device Inspection Record INSP-PSV-2023-021\n\n**Equipment Tag:** V-201 | **Equipment:** Pressure Safety Valve on C-301 overhead\n**Inspection Type:** Statutory PSV pop test & certification (prior cycle)\n**Test Date:** 2023-12-29 | **Inspector:** A. Nair (Mechanical Inspector)\n**Authority basis:** OISD-STD-132 (inspection of pressure relief devices); Factory Act competent-person examination\n\n## Background — compliance gap noted\nV-201 is on a **24-month** statutory test interval. The previous certified test was dated **2021-11-20**, making the next test **due 2021-11-20 + 24 months = 2023-11-20**. This test was performed **2023-12-29 — approximately 5 weeks past due**. The lapse was caused by the next-due date not being tracked in a central compliance register; it was caught during an internal audit. Corrective action: add all PSV due-dates to the compliance register and alert 90 days before due.\n\n## Test results\n| Parameter | Value | Acceptance | Result |\n|---|---|---|---|\n| Set pressure | 3.85 barg | — | — |\n| As-found pop | 3.91 barg | within ±3% | Pass (marginal) |\n| As-left pop (avg) | 3.84 barg | within ±3% | Pass |\n| Seat tightness | Satisfactory | API 527 | Pass |\n\n## Certification\n- **Certificate:** PSV-CERT-2023-061\n- **Next statutory test due:** **2025-12-29**\n\n> NOTE (history): The subsequent maintenance pop test WO-2024-0501 (2024-02-08) recertified the valve early after an as-found drift, resetting next-due to 2026-02-08. The compliance register must use the **latest** certificate (PSV-CERT-2024-017, due 2026-02-08).\n\n## Recommendation\n- Maintain V-201 due-date tracking in the compliance register; alert 90 days prior.\n- Given repeated marginal as-found pops, consider reducing interval to 18 months.\n\n**Related:** V-201, C-301, WO-2024-0501, PID-CDU-301, OISD-STD-132, Factory Act.\n",
+      "equipmentTags": [
+        "C-301",
+        "V-201"
+      ],
+      "regulationCodes": [
+        "OISD-STD-132",
+        "FACTORY-ACT-1948"
+      ],
+      "persons": [
+        "A. Nair"
+      ],
+      "path": "inspections/INSP-PSV-2023-021.md"
+    },
+    {
+      "docId": "INSP-TK-2024-003",
+      "docType": "inspection",
+      "title": "Pressure Vessel Inspection Report INSP-TK-2024-003",
+      "text": "# Pressure Vessel Inspection Report INSP-TK-2024-003\n\n**Equipment Tag:** TK-402 | **Equipment:** LPG Mounded Storage Vessel (1500 m³)\n**Inspection Type:** External + statutory examination (LPG storage)\n**Date:** 2024-11-12 | **Inspector:** A. Nair (Mechanical Inspector) + PESO-approved Competent Person\n**Authority basis:** PESO SMPV(U) Rules; OISD-STD-150 (LPG storage); Factory Act\n\n## Scope\nPeriodic examination of mounded LPG vessel TK-402: cathodic protection, settlement, relief devices, gas detection, and earthing, per PESO requirements for static & mobile pressure vessels (unfired).\n\n## Findings\n| Item | Status | Notes |\n|---|---|---|\n| Cathodic protection (impressed current) | Acceptable | Potentials within −0.85 to −1.10 V range |\n| Mound settlement survey | Acceptable | < 5 mm differential, within limit |\n| Relief valves PSV-4011 (×2) | **Action** | One PSV certificate expires 2025-06-30 — schedule test |\n| Gas detection GD-4021 | Acceptable | Calibrated 2024-10; bump test OK |\n| Earthing & bonding | Acceptable | Resistance < 1 Ω |\n| Remote-operated isolation valve | Acceptable | Stroke test OK |\n\n## PESO licence status\n- **PESO licence:** valid to **2026-09-30**; renewal application to be filed 90 days prior.\n- Statutory examination interval for relief devices on LPG storage to be tracked alongside V-201 in the compliance register.\n\n## Recommendation\n- Schedule PSV-4011 pop test before 2025-06-30.\n- File PESO licence renewal by 2026-07-01.\n\n**Related:** TK-402, PSV-4011, PID-LPG-401, NM-2021-007, PESO SMPV(U) Rules, OISD-STD-150.\n",
+      "equipmentTags": [
+        "V-201",
+        "TK-402"
+      ],
+      "regulationCodes": [
+        "OISD-STD-150",
+        "PESO-SMPV(U)",
+        "FACTORY-ACT-1948"
+      ],
+      "persons": [
+        "A. Nair"
+      ],
+      "path": "inspections/INSP-TK-2024-003.md"
+    },
+    {
+      "docId": "INSP-VIB-2025-009",
+      "docType": "inspection",
+      "title": "Vibration Analysis Report INSP-VIB-2025-009",
+      "text": "# Vibration Analysis Report INSP-VIB-2025-009\n\n**Equipment Tag:** P-101A | **Equipment:** Crude Charge Pump A\n**Inspection Type:** Condition monitoring — vibration analysis\n**Date:** 2025-03-18 | **Analyst:** A. Nair (Cat-II Vibration Analyst)\n**Route:** CDU-1 rotating equipment monthly route\n\n## Measurements (drive-end, DE)\n| Point | Overall (mm/s RMS) | Status |\n|---|---|---|\n| P-101A DE horizontal | 5.8 | Alert (alarm 6.5) |\n| P-101A DE vertical | 4.9 | Acceptable |\n| P-101A DE axial | 3.2 | Acceptable |\n| P-101A NDE horizontal | 3.6 | Acceptable |\n\n## Spectral findings\n- Dominant peak at **1× running speed (49.5 Hz)** with elevated **2× component** — signature of **residual misalignment / coupling condition**.\n- Low-amplitude **bearing defect frequencies (BPFO)** emerging on the DE bearing — early outer-race wear, consistent with the bearing history in WO-2023-1187.\n- No significant cavitation signature at steady state, but high crest factor seen transiently during a tank changeover window (suction transient — links to PSLL-1011 trips, WO-2025-0042).\n\n## Assessment\nP-101A DE bearing is in **early-stage degradation**; overall vibration trending up but below alarm. Misalignment 1×/2× signature suggests alignment should be re-verified. Transient suction events during changeover add intermittent hydraulic load.\n\n## Recommendation\n- Continue monthly monitoring; re-check coupling alignment at next opportunity.\n- Plan DE bearing replacement at next turnaround if BPFO amplitude continues to rise.\n- Address changeover suction transients (procedural) — root mechanism shared with seal and trip history.\n\n**Related:** P-101A, WO-2023-1187, WO-2024-0312, WO-2025-0042, PID-CDU-101, SOP-OP-014.\n",
+      "equipmentTags": [
+        "P-101A"
+      ],
+      "regulationCodes": [],
+      "persons": [
+        "A. Nair"
+      ],
+      "path": "inspections/INSP-VIB-2025-009.md"
+    },
+    {
+      "docId": "MAN-PUMP-HXP200",
+      "docType": "manual",
+      "title": "OEM Manual Excerpt — Kirana Pumps HXP-200 Centrifugal Pump",
+      "text": "# OEM Manual Excerpt — Kirana Pumps HXP-200 Centrifugal Pump\n\n**Manufacturer:** Kirana Pumps Pvt Ltd | **Model:** HXP-200 (single-stage, between-bearings, API 610 type BB2)\n**Document:** O&M Manual, Section 6–8 (excerpt) | **Applies to:** P-101A, P-101B\n**Doc ref:** KP-HXP200-OM Rev C\n\n> Paraphrased OEM manual excerpt for the demo corpus. Provides authoritative equipment limits the Copilot and RCA agent cite when answering \"what does the manual say\".\n\n## 6. Operating limits\n| Parameter | Value |\n|---|---|\n| Rated flow | 410 m³/h |\n| Rated head | 185 m |\n| **Minimum continuous stable flow** | **120 m³/h (≈30% of rated)** |\n| NPSH required at rated flow | 4.5 m |\n| Max working pressure | 24 barg |\n| Max pumping temperature | 150 °C |\n\n## 6.4 Suction and dry-running (CAUTION)\n**Do not operate the pump below minimum continuous flow or with inadequate suction.** Running the pump dry or under cavitating/low-NPSH conditions — even briefly — will damage the mechanical seal faces and can cause seal failure and product release. Ensure stable suction pressure during system transients such as **tank changeover**. Maintain minimum-flow recirculation during low-throughput operation and transients.\n\n## 7. Mechanical seal\n- Single mechanical seal, API Plan 11 (flush from discharge through orifice to seal chamber).\n- Keep flush line clear; coking/blockage of the Plan 11 line reduces seal cooling and shortens seal life.\n- For services with frequent suction transients, OEM recommends evaluating Plan 11+52 (with seal pot) or a dual seal arrangement.\n\n## 8. Bearings and alignment\n- DE bearing: 6312 C3; NDE bearing: 6310 C3.\n- **Coupling alignment tolerance: parallel offset ≤ 0.05 mm, angular ≤ 0.05 mm/100 mm.** Misalignment is a leading cause of premature bearing failure and elevated 1×/2× vibration.\n- After any seal or coupling work, re-verify alignment with laser tools and record results.\n- Vibration alarm 6.5 mm/s RMS, trip 9.0 mm/s RMS (overall, per site standard).\n\n**Related:** P-101A, P-101B, WO-2023-1187 (bearing/alignment), WO-2024-0312 (seal), INSP-VIB-2025-009, PID-CDU-101, OISD-STD-119.\n",
+      "equipmentTags": [
+        "P-101A",
+        "P-101B"
+      ],
+      "regulationCodes": [
+        "OISD-STD-119"
+      ],
+      "persons": [],
+      "path": "manuals/MAN-PUMP-HXP200.md"
+    },
+    {
+      "docId": "PID-CDU-101",
+      "docType": "pid",
+      "title": "P&ID — Crude Charge System (Sheet PID-CDU-101)",
+      "text": "# P&ID — Crude Charge System (Sheet PID-CDU-101)\n\n**Drawing No:** MPL-CDU1-PID-101 | **Rev:** 8 | **Date:** 2024-07-11\n**Title:** Crude Charge & Preheat — TK-401 to Charge Heater Inlet\n**Unit:** CDU-1 | **Sheet 1 of 3**\n\n> Digitised representation of P&ID sheet PID-CDU-101. Equipment, lines and instruments transcribed from the drawing (this is the structured output a P&ID parser should produce from the engineering drawing).\n\n## Equipment on this sheet\n| Tag | Description | Notes |\n|---|---|---|\n| TK-401 | Crude storage tank (floating roof, 30,000 m³) | Suction source |\n| P-101A | Crude charge pump A | Running pump |\n| P-101B | Crude charge pump B | Installed standby |\n| E-101 | Crude/Kerosene preheat exchanger | Crude on shell side |\n\n## Line list\n| Line No | From | To | Service | Size | Spec |\n|---|---|---|---|---|---|\n| 10\"-CR-1001 | TK-401 | P-101A/B common suction header | Crude (suction) | 10 in | A1A |\n| 8\"-CR-1002 | P-101A discharge | Preheat header | Crude (discharge) | 8 in | A1B |\n| 8\"-CR-1003 | P-101B discharge | Preheat header | Crude (discharge) | 8 in | A1B |\n| 8\"-CR-1004 | Preheat header | E-101 shell inlet | Crude | 8 in | A1B |\n| 8\"-CR-1005 | E-101 shell outlet | E-102 inlet (PID-CDU-201) | Crude (preheated) | 8 in | A1B |\n\n## Instrument list\n| Tag | Type | Location | Function |\n|---|---|---|---|\n| PT-1011 | Pressure transmitter | P-101A/B common suction | Low-suction trip input |\n| PSLL-1011 | Pressure switch, low-low | Suction header | Trips running pump on low suction |\n| FT-1021 | Flow transmitter | Crude charge discharge | Charge flow indication/control |\n| PI-1031 | Pressure gauge | P-101A discharge | Local discharge pressure |\n| VT-1041 | Vibration transmitter | P-101A bearing housing (DE) | Vibration monitoring/alarm |\n| TI-1051 | Temperature gauge | E-101 crude outlet | Preheat outlet temperature |\n\n## Schematic (textual)\n```\n TK-401 ──10\"-CR-1001──┬──> P-101A ──8\"-CR-1002──┐\n        (crude)        │     [VT-1041 vibration]  ├──8\"-CR-1004──> E-101 ──8\"-CR-1005──> (to E-102, PID-CDU-201)\n                       └──> P-101B ──8\"-CR-1003──┘                (shell: crude / tube: kerosene)\n   [PT-1011 / PSLL-1011 on common suction]   [FT-1021 on discharge]\n```\n\n## Interlock / protection notes\n- **PSLL-1011** trips the running crude charge pump on low suction pressure (set 0.3 barg). This is the primary cause of P-101A \"trips\" during tank changeover when suction is briefly starved.\n- Pump changeover (A↔B) is governed by **SOP-OP-014**.\n- Mechanical seal flush is API Plan 11 (recirculation from discharge to seal).\n\n## Cross-references\nEquipment: TK-401, P-101A, P-101B, E-101. Related procedures: SOP-OP-014. Related history: WO-2023-1187, WO-2024-0312, WO-2025-0042, INSP-VIB-2025-009, NM-2019-014.\n",
+      "equipmentTags": [
+        "P-101A",
+        "P-101B",
+        "E-101",
+        "TK-401"
+      ],
+      "regulationCodes": [],
+      "persons": [],
+      "path": "pids/PID-CDU-101.md"
+    },
+    {
+      "docId": "PID-CDU-301",
+      "docType": "pid",
+      "title": "P&ID — Atmospheric Column & Overhead (Sheet PID-CDU-301)",
+      "text": "# P&ID — Atmospheric Column & Overhead (Sheet PID-CDU-301)\n\n**Drawing No:** MPL-CDU1-PID-301 | **Rev:** 9 | **Date:** 2024-09-03\n**Title:** Atmospheric Distillation Column C-301, Relief & Overhead System\n**Unit:** CDU-1 | **Sheet 3 of 3**\n\n> Digitised representation of P&ID sheet PID-CDU-301.\n\n## Equipment on this sheet\n| Tag | Description | Notes |\n|---|---|---|\n| C-301 | Atmospheric distillation column (42 trays) | Protected by V-201 |\n| V-201 | Pressure safety valve on C-301 overhead | Set 3.85 barg |\n| E-201 | Column overhead condenser | To reflux drum |\n| V-101 | Overhead reflux drum | Feeds reflux pumps |\n| P-201A | Reflux pump A | Running |\n| P-201B | Reflux pump B | Standby |\n\n## Line list\n| Line No | From | To | Service | Size |\n|---|---|---|---|---|\n| 6\"-RV-3001 | C-301 overhead nozzle N3 | V-201 inlet | Vapour to PSV | 6 in |\n| 8\"-RV-3002 | V-201 outlet | Flare header | PSV discharge | 8 in |\n| 24\"-OV-3010 | C-301 overhead | E-201 inlet | Overhead vapour | 24 in |\n| 12\"-OV-3011 | E-201 outlet | V-101 | Condensate | 12 in |\n| 6\"-RF-3020 | V-101 | P-201A/B suction | Reflux | 6 in |\n| 4\"-RF-3021 | P-201A/B discharge | C-301 top tray | Reflux return | 4 in |\n\n## Instrument list\n| Tag | Type | Location | Function |\n|---|---|---|---|\n| PT-3001 | Pressure transmitter | C-301 overhead | Column pressure control |\n| PAH-3001 | Pressure alarm, high | C-301 overhead | High-pressure alarm |\n| TI-3002 | Temperature | C-301 top | Top temperature |\n| LT-3010 | Level transmitter | V-101 | Reflux drum level |\n\n## Relief device data (V-201)\n| Attribute | Value |\n|---|---|\n| Service | Overpressure protection, column C-301 |\n| Set pressure | 3.85 barg |\n| Orifice | Q (API 526) |\n| Inlet × Outlet | 6 in × 8 in |\n| Discharge to | Flare header |\n| Statutory test interval | 24 months (pop test + certification) |\n\n## Schematic (textual)\n```\n                 6\"-RV-3001        8\"-RV-3002\n   C-301 ───(N3)────────> V-201 ──────────────> FLARE\n     │  [PT-3001/PAH-3001]   (PSV set 3.85 barg)\n     │\n     └──24\"-OV-3010──> E-201 ──12\"-OV-3011──> V-101 ──6\"-RF-3020──> P-201A/B ──4\"-RF-3021──> C-301 (top)\n                                              [LT-3010]\n```\n\n## Cross-references\nEquipment: C-301, V-201, E-201, V-101, P-201A, P-201B. Related procedures: SOP-OP-003. Related history: INSP-PSV-2023-021, WO-2024-0501, INC-2022-002. Regulatory: OISD-STD-132 (pressure relief device inspection), Factory Act pressure-vessel examination.\n",
+      "equipmentTags": [
+        "C-301",
+        "V-201",
+        "E-201",
+        "V-101",
+        "P-201A"
+      ],
+      "regulationCodes": [
+        "OISD-STD-132",
+        "FACTORY-ACT-1948"
+      ],
+      "persons": [],
+      "path": "pids/PID-CDU-301.md"
+    },
+    {
+      "docId": "PID-LPG-401",
+      "docType": "pid",
+      "title": "P&ID — LPG Storage & Dispatch (Sheet PID-LPG-401)",
+      "text": "# P&ID — LPG Storage & Dispatch (Sheet PID-LPG-401)\n\n**Drawing No:** MPL-LPG-PID-401 | **Rev:** 5 | **Date:** 2023-12-19\n**Title:** LPG Mounded Storage TK-402, Compressor & Transfer\n**Unit:** LPG Storage Area | **Sheet 1 of 1**\n\n> Digitised representation of P&ID sheet PID-LPG-401. PESO-regulated facility (SMPV(U) Rules).\n\n## Equipment on this sheet\n| Tag | Description | Notes |\n|---|---|---|\n| TK-402 | LPG mounded storage vessel (1500 m³, 17.5 barg) | PESO-regulated |\n| K-501 | LPG reciprocating compressor | Vapour transfer / recovery |\n| P-401A | LPG transfer pump A | Running |\n| P-401B | LPG transfer pump B | Standby |\n\n## Line list\n| Line No | From | To | Service | Size |\n|---|---|---|---|---|\n| 8\"-LG-4001 | TK-402 liquid outlet | P-401A/B suction | LPG liquid | 8 in |\n| 6\"-LG-4002 | P-401A/B discharge | Bottling/dispatch | LPG liquid | 6 in |\n| 6\"-LV-4003 | TK-402 vapour space | K-501 suction | LPG vapour | 6 in |\n| 4\"-LV-4004 | K-501 discharge | TK-402 / recovery | LPG vapour | 4 in |\n\n## Safety & instrument list\n| Tag | Type | Function |\n|---|---|---|\n| PSV-4011 | Pressure safety valve (×2, TK-402) | Vessel overpressure protection |\n| LT-4012 | Level transmitter | TK-402 level |\n| LAHH-4013 | Level alarm high-high | Overfill protection |\n| GD-4021 | Gas detector (LPG) | Leak detection in storage area |\n| TSV-4031 | Thermal safety / fire valve | Isolation on fire |\n\n## Schematic (textual)\n```\n   TK-402 ──8\"-LG-4001──> P-401A/B ──6\"-LG-4002──> (bottling/dispatch)\n   (LPG, 17.5 barg)          \n     │ vapour\n     └──6\"-LV-4003──> K-501 ──4\"-LV-4004──> (back to TK-402 / recovery)\n   [PSV-4011 ×2]  [LT-4012/LAHH-4013]  [GD-4021 gas detection]  [TSV-4031 fire valve]\n```\n\n## Cross-references\nEquipment: TK-402, K-501, P-401A, P-401B. Related history: INSP-TK-2024-003, NM-2021-007. Regulatory: PESO SMPV(U) Rules, OISD-STD-150 (LPG storage), Factory Act.\n",
+      "equipmentTags": [
+        "TK-402",
+        "K-501",
+        "P-401A"
+      ],
+      "regulationCodes": [
+        "OISD-STD-150",
+        "PESO-SMPV(U)",
+        "FACTORY-ACT-1948"
+      ],
+      "persons": [],
+      "path": "pids/PID-LPG-401.md"
+    },
+    {
+      "docId": "plant-overview",
+      "docType": "overview",
+      "title": "Meghana Petrochemicals Ltd — CDU-1 Plant Overview",
+      "text": "# Meghana Petrochemicals Ltd — CDU-1 Plant Overview\n\n**Document No:** MPL-CDU1-OVW-001 | **Rev:** 6 | **Date:** 2026-01-15\n**Prepared by:** Process Engineering | **Approved by:** Unit Head, CDU-1\n\n> Synthetic reference document for the Sutradhaar demo corpus. Provides orientation context that ties the equipment register, P&IDs, procedures, work orders, inspections, incidents and regulations together around one coherent plant.\n\n## 1. Purpose & scope\nCrude Distillation Unit 1 (CDU-1) is the primary crude fractionation unit at the Meghana Refinery Complex, Odisha. Rated capacity is 3.0 MMTPA (≈60,000 BPSD). The unit receives crude from the tank farm, preheats and heats it, fractionates it in the atmospheric column, and routes products to downstream units and storage. Associated LPG produced across the complex is stored and dispatched from the LPG storage area documented here.\n\n## 2. Process flow (summary)\n1. **Crude charge** — Crude is drawn from floating-roof tank **TK-401** by crude charge pump **P-101A** (installed standby **P-101B**) and pushed through the preheat train.\n2. **Preheat train** — Shell-and-tube exchangers **E-101** (vs kerosene) and E-102 (vs AGO) recover heat into the crude.\n3. **Fired heating** — Charge heater **F-101** raises crude to ~360 °C.\n4. **Fractionation** — Atmospheric column **C-301** (42 trays) separates naphtha, kerosene, diesel and reduced crude. Column overpressure protection is provided by relief valve **V-201** (set 3.85 barg).\n5. **Overhead** — Vapour is condensed in **E-201** and collected in reflux drum **V-101**; reflux pumps **P-201A/B** return reflux to the column top.\n6. **LPG storage & dispatch** — LPG is stored in mounded vessel **TK-402** (PESO-regulated), with vapour handled by compressor **K-501** and liquid transferred by **P-401A/B**.\n\n## 3. Critical equipment (criticality A)\nP-101A/B, F-101, C-301, V-201, TK-401, TK-402, K-501, P-401A/B. Criticality A equipment failure can cause unit shutdown, a safety event, or a statutory non-compliance.\n\n## 4. Known problem areas (operational context)\n- **P-101A recurring trips & seal issues.** The crude charge pump has a multi-year history of mechanical-seal leaks, elevated vibration linked to bearing wear, and trips on low suction pressure during tank changeover. The engineer who best understood this behaviour, **R. K. Sharma**, retired in April 2025. See work orders WO-2023-1187, WO-2024-0312, WO-2025-0042; vibration report INSP-VIB-2025-009; near-miss NM-2019-014; procedure SOP-OP-014.\n- **V-201 relief-valve certification.** The C-301 PSV is on a 24-month statutory test interval (OISD / Factory Act pressure-relief requirements). Tracking of the next due date is a recurring compliance gap — see INSP-PSV-2023-021 and WO-2024-0501.\n- **LPG storage (TK-402).** PESO-regulated; subject to SMPV(U) Rules. See inspection INSP-TK-2024-003 and near-miss NM-2021-007.\n\n## 5. Regulatory framework (applicable)\n- **OISD** (Oil Industry Safety Directorate) standards — rotating equipment, pressure relief devices, LPG storage.\n- **PESO** (Petroleum & Explosives Safety Organisation) — pressurised LPG storage and handling (SMPV(U) Rules / Gas Cylinder Rules).\n- **Factory Act, 1948** — pressure vessel and safety obligations; periodic competent-person examination.\n- **CPCB / State PCB** — environmental (emissions, effluent) norms.\n\n## 6. Document types in this corpus\nP&IDs (line/equipment/instrument lists), OEM manuals, Standard Operating Procedures (SOPs), maintenance work orders, inspection reports, incident & near-miss reports, and paraphrased regulatory excerpts. Each references equipment by the tags in `equipment-register.json`, so the knowledge graph links them automatically.\n",
+      "equipmentTags": [
+        "P-101A",
+        "P-101B",
+        "E-101",
+        "F-101",
+        "C-301",
+        "V-201",
+        "E-201",
+        "V-101",
+        "P-201A",
+        "TK-401",
+        "TK-402",
+        "K-501",
+        "P-401A"
+      ],
+      "regulationCodes": [
+        "PESO-SMPV(U)",
+        "FACTORY-ACT-1948"
+      ],
+      "persons": [
+        "R. K. Sharma"
+      ],
+      "path": "plant-overview.md"
+    },
+    {
+      "docId": "FACTORY-ACT-excerpt",
+      "docType": "regulation",
+      "title": "Factory Act, 1948 (Representative Excerpt) — Pressure Plant & Safety",
+      "text": "# Factory Act, 1948 (Representative Excerpt) — Pressure Plant & Safety\n\n**Instrument:** The Factories Act, 1948 (and State Factory Rules) — representative\n**Status:** *Representative paraphrase for the Sutradhaar demo. Not verbatim legal text.*\n\n## Scope (relevant subset)\nOccupier obligations for safe operation of plant, with specific attention to pressure plant examination and relief.\n\n## Key requirements (representative)\n1. **Pressure plant examination:** Every pressure vessel/plant shall be examined by a **competent person** at prescribed intervals; records of examination shall be maintained.\n2. **Safety devices:** Pressure plant shall be fitted with a suitable safety/relief valve and pressure gauge, maintained in working order. Relief devices shall be tested periodically.\n3. **Safe operating procedures & competency:** Work shall be carried out under safe procedures by competent persons; hazards shall be controlled.\n4. **Records & availability:** Examination and test records shall be available to the Inspector of Factories.\n\n## Compliance mapping hints (for the demo)\n- V-201 (relief on C-301) and PSV-4011 (TK-402) fall under relief-device test/examination obligations → cross-maps to OISD-STD-132 and PESO requirements.\n- Competent-person examinations: TK-402 (INSP-TK-2024-003) ✔; ensure all pressure-relief certificates current (V-201 due 2026-02-08).\n- SOP-OP-014 gap (uncaptured safe-changeover practice) relates to \"safe operating procedures by competent persons.\"\n\n**Related:** V-201, TK-402, INSP-PSV-2023-021, INSP-TK-2024-003, OISD-STD-132, PESO SMPV(U) Rules.\n",
+      "equipmentTags": [
+        "C-301",
+        "V-201",
+        "TK-402"
+      ],
+      "regulationCodes": [
+        "OISD-STD-132",
+        "PESO-SMPV(U)",
+        "FACTORY-ACT-1948"
+      ],
+      "persons": [],
+      "path": "regulations/FACTORY-ACT-excerpt.md"
+    },
+    {
+      "docId": "OISD-STD-119-excerpt",
+      "docType": "regulation",
+      "title": "OISD-STD-119 (Representative Excerpt) — Rotating Equipment in Hydrocarbon Service",
+      "text": "# OISD-STD-119 (Representative Excerpt) — Rotating Equipment in Hydrocarbon Service\n\n**Standard:** OISD-STD-119 — Inspection / Maintenance of Rotating Equipment (representative)\n**Status:** *Representative paraphrase for the Sutradhaar demo. Not verbatim regulatory text.*\n\n## Scope\nGood-practice requirements for pumps and rotating machinery handling hydrocarbons, focused on containment integrity (seals), condition monitoring, and safe operation.\n\n## Key requirements (representative)\n1. **Seal integrity & containment:** Pumps in flammable/hazardous service shall have appropriate mechanical seal arrangements and seal-support systems (API 682 piping plans). Seal failures with potential for release shall be investigated.\n2. **Condition monitoring:** Critical (Category A) pumps shall be on a vibration/condition-monitoring programme with defined alarm/trip limits.\n3. **Minimum flow & dry-running protection:** Operating procedures shall protect pumps from running below minimum continuous flow or dry, especially during transients (e.g., tank changeover).\n4. **Procedural capture of operating knowledge:** Safe operating practices, including transient handling, shall be documented in procedures (not left as tacit/individual knowledge).\n5. **Post-maintenance verification:** Alignment shall be verified and recorded after seal/coupling work.\n\n## Compliance mapping hints (for the demo)\n- P-101A is Category A; it is on a vibration route (INSP-VIB-2025-009) ✔, but **SOP-OP-014 does not capture the slow-changeover practice** needed to prevent dry-running during changeover ✘ (gap; see NM-2019-014, WO-2024-0312, WO-2025-0042).\n- OEM (MAN-PUMP-HXP200) specifies minimum flow 120 m³/h and explicit dry-running caution.\n\n**Related:** P-101A, SOP-OP-014, MAN-PUMP-HXP200, INSP-VIB-2025-009, NM-2019-014.\n",
+      "equipmentTags": [
+        "P-101A"
+      ],
+      "regulationCodes": [
+        "OISD-STD-119"
+      ],
+      "persons": [],
+      "path": "regulations/OISD-STD-119-excerpt.md"
+    },
+    {
+      "docId": "OISD-STD-132-excerpt",
+      "docType": "regulation",
+      "title": "OISD-STD-132 (Representative Excerpt) — Inspection of Pressure Relieving Devices",
+      "text": "# OISD-STD-132 (Representative Excerpt) — Inspection of Pressure Relieving Devices\n\n**Standard:** OISD-STD-132 — Inspection of Pressure Relieving Devices (Oil Industry Safety Directorate)\n**Status:** *Representative paraphrase for the Sutradhaar demo. Not verbatim regulatory text; clause numbers and intervals are illustrative of real industry practice.*\n\n## Scope\nRequirements for periodic inspection, testing and certification of pressure-relieving devices (PSV/PRV) in hydrocarbon process service.\n\n## Key requirements (representative)\n1. **Periodic testing:** Every pressure safety valve in process service shall be bench-tested (pop test) and recertified at a defined maximum interval. For typical process service the interval is **24 months**; for severe/fouling or critical service a shorter interval (e.g. 12–18 months) should be considered.\n2. **As-found / as-left recording:** Record as-found set pressure before adjustment and as-left set pressure after. Acceptance band typically **±3%** of stamped set pressure.\n3. **Maintained protection:** When a PSV is removed for testing, equivalent overpressure protection (e.g. a certified spare PSV or controlled isolation with administrative controls) shall be in place.\n4. **Certification & traceability:** Each tested device shall have a certificate with test date, set pressure, results, and **next-due date**. Records shall be maintained in a register and the next-due date tracked.\n5. **Drift review:** Repeated marginal/failing as-found results shall trigger interval review.\n\n## Compliance mapping hints (for the demo)\n- V-201 (set 3.85 barg) — interval 24 months; current cert **PSV-CERT-2024-017** dated 2024-02-08 → **next due 2026-02-08**.\n- Prior cycle (INSP-PSV-2023-021) was tested ~5 weeks past due → **historical compliance gap**; corrective action was central register tracking with 90-day advance alerts.\n\n**Related:** V-201, WO-2024-0501, INSP-PSV-2023-021, Factory Act (competent-person examination).\n",
+      "equipmentTags": [
+        "V-201"
+      ],
+      "regulationCodes": [
+        "OISD-STD-132",
+        "FACTORY-ACT-1948"
+      ],
+      "persons": [],
+      "path": "regulations/OISD-STD-132-excerpt.md"
+    },
+    {
+      "docId": "OISD-STD-150-excerpt",
+      "docType": "regulation",
+      "title": "OISD-STD-150 (Representative Excerpt) — LPG Storage & Handling",
+      "text": "# OISD-STD-150 (Representative Excerpt) — LPG Storage & Handling\n\n**Standard:** OISD-STD-150 — Design/Operation/Maintenance of LPG storage (representative)\n**Status:** *Representative paraphrase for the Sutradhaar demo. Not verbatim regulatory text.*\n\n## Scope\nSafety requirements for storage and handling of LPG (mounded/Horton-sphere storage), covering relief, gas detection, fire protection, and inspection.\n\n## Key requirements (representative)\n1. **Overpressure protection:** LPG storage vessels shall be fitted with relief valves (typically redundant) that are periodically tested and certified.\n2. **Gas detection:** Fixed flammable-gas detection with alarm shall cover storage/transfer areas and be periodically calibrated and bump-tested.\n3. **Isolation & fire safety:** Remote-operated isolation valves and fire-actuated valves (e.g., thermal safety valves) shall be provided and function-tested.\n4. **Periodic examination:** Vessels, mounding/cathodic protection and settlement shall be examined at defined intervals by a competent person.\n5. **Flange/joint integrity:** Controlled make-up (torque records) and gasket management for LPG-service joints.\n\n## Compliance mapping hints (for the demo)\n- TK-402: relief PSV-4011 ×2 ✔, gas detection GD-4021 calibrated ✔, fire valve TSV-4031 ✔ (INSP-TK-2024-003).\n- **Action:** one PSV-4011 certificate expires 2025-06-30 — schedule test.\n- NM-2021-007 showed a flange-joint integrity gap in LPG service → flange-management programme required.\n\n**Related:** TK-402, PSV-4011, GD-4021, INSP-TK-2024-003, NM-2021-007, PESO SMPV(U) Rules.\n",
+      "equipmentTags": [
+        "TK-402"
+      ],
+      "regulationCodes": [
+        "OISD-STD-150",
+        "PESO-SMPV(U)"
+      ],
+      "persons": [],
+      "path": "regulations/OISD-STD-150-excerpt.md"
+    },
+    {
+      "docId": "PESO-SMPV-excerpt",
+      "docType": "regulation",
+      "title": "PESO — SMPV(U) Rules (Representative Excerpt) — Pressurised LPG Storage",
+      "text": "# PESO — SMPV(U) Rules (Representative Excerpt) — Pressurised LPG Storage\n\n**Authority:** Petroleum & Explosives Safety Organisation (PESO), Government of India\n**Instrument:** Static and Mobile Pressure Vessels (Unfired) Rules — SMPV(U) (representative)\n**Status:** *Representative paraphrase for the Sutradhaar demo. Not verbatim regulatory text.*\n\n## Scope\nLicensing and safety requirements for static unfired pressure vessels storing compressed/liquefied gas (e.g., LPG mounded vessel TK-402).\n\n## Key requirements (representative)\n1. **Licence:** Storage of LPG above threshold quantities requires a valid PESO licence; the licence must be renewed before expiry (renewal typically filed ~90 days prior).\n2. **Approved design & competent-person examination:** Vessels shall be of approved design and periodically examined by a PESO-recognised competent person; relief devices tested and certified.\n3. **Safety fittings:** Relief valves, level/over-fill protection, remote isolation, gas detection, earthing/bonding, and fire protection as applicable.\n4. **Records:** Maintain examination certificates, relief-valve test certificates, and licence documents available for inspection.\n\n## Compliance mapping hints (for the demo)\n- TK-402 **PESO licence valid to 2026-09-30** → renewal due to be filed by ~2026-07-01.\n- Competent-person examination performed 2024-11-12 (INSP-TK-2024-003) ✔.\n- Relief device PSV-4011: one certificate expires 2025-06-30 → **action**.\n\n**Related:** TK-402, PSV-4011, INSP-TK-2024-003, OISD-STD-150, Factory Act.\n",
+      "equipmentTags": [
+        "TK-402"
+      ],
+      "regulationCodes": [
+        "OISD-STD-150",
+        "PESO-SMPV(U)",
+        "FACTORY-ACT-1948"
+      ],
+      "persons": [],
+      "path": "regulations/PESO-SMPV-excerpt.md"
+    },
+    {
+      "docId": "SOP-OP-003",
+      "docType": "sop",
+      "title": "SOP-OP-003 — Atmospheric Column C-301 Start-up and Rate Change",
+      "text": "# SOP-OP-003 — Atmospheric Column C-301 Start-up and Rate Change\n\n**Document No:** MPL-CDU1-SOP-003 | **Rev:** 5 | **Effective:** 2022-09-01\n**Owner:** Operations, CDU-1 | **Applies to:** C-301, E-201, V-101, P-201A/B\n**Revision note:** Updated after incident INC-2022-002 (column flooding) to add rate-change limits.\n\n## 1. Purpose\nSafe start-up and stable rate changes for the atmospheric distillation column C-301 and its overhead system.\n\n## 2. Pre-start\n- Confirm relief valve **V-201** in service and certified (check compliance register for next-due test date; current cert PSV-CERT-2024-017, due 2026-02-08).\n- Confirm overhead condenser E-201 and reflux drum V-101 ready; reflux pumps P-201A/B aligned.\n- Confirm pressure control PT-3001 and high alarm PAH-3001 functional.\n\n## 3. Start-up sequence (summary)\n1. Establish circulation and bring heater F-101 up slowly.\n2. Establish overhead condensing and reflux to V-101.\n3. Cut in products as profiles stabilise.\n\n## 4. Rate change (post-INC-2022-002 limits)\n- **Do not increase feed rate by more than 5% per 15 minutes.**\n- Confirm reflux system can follow the rate change (watch LT-3010, reflux pump loading).\n- Monitor column differential pressure; if it rises sharply, **stop increasing rate** (flooding risk).\n- Maintain overhead pressure within control band; PAH-3001 high alarm must not be ignored.\n\n## 5. Overpressure protection note\nV-201 protects C-301 at set pressure 3.85 barg. Relief integrity depends on V-201 being within its statutory test interval — do not operate with an overdue PSV certificate.\n\n**Related:** C-301, V-201, E-201, V-101, P-201A/B, PID-CDU-301, INC-2022-002, WO-2024-0501, INSP-PSV-2023-021, OISD-STD-132.\n",
+      "equipmentTags": [
+        "F-101",
+        "C-301",
+        "V-201",
+        "E-201",
+        "V-101",
+        "P-201A"
+      ],
+      "regulationCodes": [
+        "OISD-STD-132"
+      ],
+      "persons": [],
+      "path": "sops/SOP-OP-003.md"
+    },
+    {
+      "docId": "SOP-OP-014",
+      "docType": "sop",
+      "title": "SOP-OP-014 — Crude Charge Pump Start-up and Changeover (P-101A/B)",
+      "text": "# SOP-OP-014 — Crude Charge Pump Start-up and Changeover (P-101A/B)\n\n**Document No:** MPL-CDU1-SOP-014 | **Rev:** 3 | **Effective:** 2018-05-01\n**Owner:** Operations, CDU-1 | **Applies to:** P-101A, P-101B\n**Review status:** *Overdue for review (last revised 2018, predates 2019 near-miss NM-2019-014 and subsequent learnings).*\n\n## 1. Purpose\nStandard procedure for starting and changing over the crude charge pumps P-101A/B feeding the preheat train and charge heater.\n\n## 2. Pre-start checks\n- Confirm suction valve from TK-401 open; discharge valve cracked open.\n- Confirm mechanical seal flush (API Plan 11) lined up.\n- Confirm minimum-flow recirculation valve available.\n- Confirm bearing lube oil level normal.\n\n## 3. Start-up\n1. Confirm standby pump aligned.\n2. Open suction fully; vent casing.\n3. Start motor; confirm discharge pressure on PI-1031.\n4. Open discharge to system; confirm charge flow FT-1021.\n5. Confirm no abnormal vibration (VT-1041) or seal leakage.\n\n## 4. Changeover (A ↔ B)\n1. Start the standby pump.\n2. Open its discharge to the common header.\n3. Stop the pump being taken out of service.\n4. Isolate the stopped pump for maintenance if required.\n\n> **GAP NOTE (for demo):** This revision does **not** specify a *slow, staged* changeover or a suction-pressure stabilisation step. The recurring P-101A seal failures and low-suction trips (NM-2019-014, WO-2024-0312, WO-2025-0042) are caused by rapid changeover starving suction. The mitigating practice was held tacitly by R. K. Sharma and never written into this SOP. **Open action: revise SOP-OP-014 to add a slow-changeover sequence and minimum-flow confirmation.**\n\n## 5. Shutdown\n1. Reduce flow; close discharge.\n2. Stop motor; close suction.\n3. Depressure/drain if handing over for maintenance.\n\n**Related:** P-101A, P-101B, PID-CDU-101, NM-2019-014, WO-2024-0312, WO-2025-0042.\n",
+      "equipmentTags": [
+        "P-101A",
+        "P-101B",
+        "TK-401"
+      ],
+      "regulationCodes": [],
+      "persons": [
+        "R. K. Sharma"
+      ],
+      "path": "sops/SOP-OP-014.md"
+    },
+    {
+      "docId": "WO-2023-1187",
+      "docType": "work_order",
+      "title": "Maintenance Work Order WO-2023-1187",
+      "text": "# Maintenance Work Order WO-2023-1187\n\n**Equipment Tag:** P-101A | **Equipment:** Crude Charge Pump A\n**Work Type:** Corrective (breakdown) | **Priority:** P2\n**Raised:** 2023-08-14 | **Completed:** 2023-08-17\n**Raised by:** S. Banerjee (Operations) | **Executed by:** Rotating Equipment Maintenance\n**Reviewed by:** R. K. Sharma (Sr. Rotating Equipment Engineer)\n\n## Problem description\nOperations reported high vibration alarm on P-101A (VT-1041) trending upward over the prior 10 days, accompanied by audible bearing noise from the drive-end. Vibration reached 7.1 mm/s RMS (alarm 6.5, trip 9.0). Pump kept in service on close watch; standby P-101B lined up.\n\n## Work performed\n- Pump isolated, de-pressured and drained per SOP-OP-014 changeover; P-101B placed in service.\n- Drive-end (DE) and non-drive-end (NDE) bearings removed and inspected.\n- DE bearing (6312 C3) found with spalling on outer race — consistent with the bearing defect frequency later confirmed in vibration analysis.\n- Both bearings replaced; shaft run-out checked within tolerance.\n- Coupling alignment performed: found 0.18 mm parallel offset (spec ≤ 0.05 mm) — **misalignment suspected as contributing root cause**. Re-aligned to 0.03 mm.\n- Lube oil replaced; oil mist eliminator checked.\n\n## Parts used\n| Part | Qty |\n|---|---|\n| Bearing 6312 C3 (DE) | 1 |\n| Bearing 6310 C3 (NDE) | 1 |\n| Coupling element | 1 |\n| Bearing lube oil (ISO VG 68) | 8 L |\n\n## Findings & root cause (preliminary)\nBearing failure driven primarily by **coupling misalignment** (0.18 mm offset) inducing cyclic load on the DE bearing. Misalignment likely introduced during the previous seal job. Recommend root-cause review of alignment QA after seal replacements.\n\n## Recommendations\n- Enforce post-seal-job alignment verification (laser alignment, record in WO).\n- Add P-101A to monthly vibration route (see later INSP-VIB-2025-009).\n\n**Related:** SOP-OP-014, INSP-VIB-2025-009, WO-2024-0312 (subsequent seal job), PID-CDU-101.\n",
+      "equipmentTags": [
+        "P-101A",
+        "P-101B"
+      ],
+      "regulationCodes": [],
+      "persons": [
+        "R. K. Sharma",
+        "S. Banerjee"
+      ],
+      "path": "work-orders/WO-2023-1187.md"
+    },
+    {
+      "docId": "WO-2024-0312",
+      "docType": "work_order",
+      "title": "Maintenance Work Order WO-2024-0312",
+      "text": "# Maintenance Work Order WO-2024-0312\n\n**Equipment Tag:** P-101A | **Equipment:** Crude Charge Pump A\n**Work Type:** Corrective (leak) | **Priority:** P1 (hydrocarbon leak)\n**Raised:** 2024-03-09 | **Completed:** 2024-03-10\n**Raised by:** Ravi Patnaik (Field Maintenance) | **Executed by:** Rotating Equipment Maintenance\n**Reviewed by:** R. K. Sharma\n\n## Problem description\nField operator observed dripping crude from the P-101A mechanical seal area during morning round, ~4–6 drops/min, with light hydrocarbon odour. Gas test at seal: 3% LEL. Pump switched to P-101B and isolated immediately per SOP-OP-014. Spill contained with drip tray; area barricaded.\n\n## Work performed\n- Pump isolated, depressured, drained, flushed, gas-freed (0% LEL confirmed).\n- Single mechanical seal (API Plan 11) removed. Seal faces showed **carbon face cracking and elastomer hardening** — consistent with running near/below minimum flow and intermittent dry-running during suction upsets.\n- New mechanical seal cartridge installed; seal flush line (Plan 11) cleared of coke.\n- Alignment verified post-assembly: 0.04 mm (within spec).\n- Leak test satisfactory; pump returned to standby.\n\n## Parts used\n| Part | Qty |\n|---|---|\n| Mechanical seal cartridge (HXP-200 single seal) | 1 |\n| Seal gasket kit | 1 |\n\n## Findings & root cause (preliminary)\nSeal face distress attributed to **intermittent dry-running / low-flow operation** during crude tank changeover suction dips (see PSLL-1011 behaviour on PID-CDU-101). This is a recurring pattern on P-101A. R. K. Sharma note: \"P-101A seals don't fail from age — they fail from the suction dips during TK-401 changeover. Keep minimum flow up and changeover slow.\"\n\n## Recommendations\n- Review changeover procedure SOP-OP-014 to reduce suction transients.\n- Consider upgrading to API Plan 11+52 with seal pot, or dual seal, on next overhaul.\n- Evaluate minimum-flow recirculation adequacy.\n\n**Related:** SOP-OP-014, NM-2019-014 (prior seal-related near-miss), WO-2023-1187, WO-2025-0042, PID-CDU-101, OISD-STD-119.\n",
+      "equipmentTags": [
+        "P-101A",
+        "P-101B",
+        "TK-401"
+      ],
+      "regulationCodes": [
+        "OISD-STD-119"
+      ],
+      "persons": [
+        "R. K. Sharma",
+        "Ravi Patnaik"
+      ],
+      "path": "work-orders/WO-2024-0312.md"
+    },
+    {
+      "docId": "WO-2024-0501",
+      "docType": "work_order",
+      "title": "Maintenance Work Order WO-2024-0501",
+      "text": "# Maintenance Work Order WO-2024-0501\n\n**Equipment Tag:** V-201 | **Equipment:** Pressure Safety Valve on C-301 overhead\n**Work Type:** Statutory inspection (PSV pop test) | **Priority:** P2\n**Raised:** 2024-02-05 | **Completed:** 2024-02-08\n**Raised by:** P. Deshmukh (Safety & Compliance) | **Executed by:** Valve workshop + Mechanical Inspection\n**Reviewed by:** A. Nair (Mechanical Inspector)\n\n## Scope\nRemove relief valve V-201 from C-301 overhead during the February 2024 maintenance window for statutory pop testing, recertification and re-installation. Spare PSV installed during the test to maintain protection.\n\n## Work performed\n- Spare certified PSV (same API 526 Q orifice, set 3.85 barg) installed on C-301 to maintain overpressure protection.\n- V-201 removed (line 6\"-RV-3001), tagged, sent to valve workshop.\n- Bench pop test: first pop at 4.02 barg (set 3.85 barg, +4.4% — **outside the ±3% acceptance band**). Valve seat lightly pitted; trim lapped, spring re-set.\n- Re-test: pop at 3.79 barg and 3.86 barg (within band). Seat tightness test satisfactory.\n- Recertified; certificate **PSV-CERT-2024-017** issued, valid 24 months.\n- V-201 re-installed; spare removed.\n\n## Outcome / certification\n- **Test date:** 2024-02-08\n- **Certificate:** PSV-CERT-2024-017\n- **Next statutory test due:** **2026-02-08** (24-month interval)\n- As-found condition (first pop +4.4%) indicates drift; recommend tighter monitoring next cycle.\n\n## Recommendations\n- Track next-due date (2026-02-08) in the compliance register; the prior cycle's due date had been missed by ~5 weeks (see INSP-PSV-2023-021).\n- Consider 18-month interval given as-found drift.\n\n**Related:** INSP-PSV-2023-021, C-301, V-201, PID-CDU-301, OISD-STD-132, Factory Act pressure-relief examination.\n",
+      "equipmentTags": [
+        "C-301",
+        "V-201"
+      ],
+      "regulationCodes": [
+        "OISD-STD-132",
+        "FACTORY-ACT-1948"
+      ],
+      "persons": [
+        "A. Nair",
+        "P. Deshmukh"
+      ],
+      "path": "work-orders/WO-2024-0501.md"
+    },
+    {
+      "docId": "WO-2025-0042",
+      "docType": "work_order",
+      "title": "Maintenance Work Order WO-2025-0042",
+      "text": "# Maintenance Work Order WO-2025-0042\n\n**Equipment Tag:** P-101A | **Equipment:** Crude Charge Pump A\n**Work Type:** Corrective (trip investigation) | **Priority:** P2\n**Raised:** 2025-01-22 | **Completed:** 2025-01-24\n**Raised by:** S. Banerjee (Operations) | **Executed by:** Rotating + Instrumentation Maintenance\n**Reviewed by:** A. Nair (Mechanical Inspector) — *note: R. K. Sharma retired April 2025; this WO handled without his input*\n\n## Problem description\nP-101A tripped three times in one week, each time during or shortly after crude tank changeover (TK-401 to alternate feed). Each trip annunciated as **low-low suction pressure (PSLL-1011)**. Charge flow lost; unit throughput reduced ~18% during recovery each event. No mechanical damage observed.\n\n## Work performed\n- Instrumentation checked PT-1011 / PSLL-1011 calibration — found within tolerance; trip set 0.30 barg confirmed.\n- Suction strainer differential checked — mild fouling, cleaned.\n- Reviewed changeover logs: trips correlate with **rapid valve sequencing during changeover** causing transient suction starvation, not an instrument fault.\n- Operations coached on slower changeover; minimum-flow recycle confirmed open during changeover.\n\n## Findings & root cause\n**No equipment defect.** Trips are caused by suction-pressure transients during crude tank changeover, tripping PSLL-1011. This is the **same underlying mechanism** implicated in the recurring seal distress (WO-2024-0312) and the 2019 near-miss (NM-2019-014). The knowledge that changeover must be done slowly to protect P-101A was held largely by R. K. Sharma and was not captured in the written procedure.\n\n## Recommendations (open)\n- **Revise SOP-OP-014** to add an explicit slow-changeover sequence and minimum-flow check (ACTION: Process Engg).\n- Consider a small suction surge/buffer modification or auto-sequenced changeover valves.\n- Capture R. K. Sharma's tacit operating knowledge before it is fully lost (knowledge-retention action).\n\n**Related:** SOP-OP-014, WO-2024-0312, WO-2023-1187, NM-2019-014, INSP-VIB-2025-009, PID-CDU-101.\n",
+      "equipmentTags": [
+        "P-101A",
+        "TK-401"
+      ],
+      "regulationCodes": [],
+      "persons": [
+        "R. K. Sharma",
+        "A. Nair",
+        "S. Banerjee"
+      ],
+      "path": "work-orders/WO-2025-0042.md"
+    }
+  ]
+}

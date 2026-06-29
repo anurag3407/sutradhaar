@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, Arial, sans-serif;
+}
+
+/* ── citation viewer: rendered markdown ────────────────────────────────────── */
+.doc-prose {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #d4d4d8;
+}
+.doc-prose h1 { font-size: 1.4rem; font-weight: 700; margin: 0 0 0.6rem; color: #fafafa; }
+.doc-prose h2 { font-size: 1.1rem; font-weight: 650; margin: 1.4rem 0 0.5rem; color: #f4f4f5; border-bottom: 1px solid #27272a; padding-bottom: 0.25rem; }
+.doc-prose h3 { font-size: 0.98rem; font-weight: 600; margin: 1.1rem 0 0.4rem; color: #e4e4e7; }
+.doc-prose p { margin: 0.6rem 0; }
+.doc-prose ul, .doc-prose ol { margin: 0.5rem 0; padding-left: 1.3rem; }
+.doc-prose li { margin: 0.2rem 0; }
+.doc-prose strong { color: #fafafa; font-weight: 650; }
+.doc-prose a { color: #7dd3fc; text-decoration: underline; }
+.doc-prose hr { border: 0; border-top: 1px solid #27272a; margin: 1.2rem 0; }
+.doc-prose blockquote { border-left: 3px solid #3f3f46; padding-left: 0.8rem; margin: 0.7rem 0; color: #a1a1aa; font-style: italic; }
+.doc-prose code { background: #18181b; border: 1px solid #27272a; border-radius: 4px; padding: 0.05rem 0.3rem; font-size: 0.82em; color: #e4e4e7; }
+.doc-prose pre { background: #09090b; border: 1px solid #27272a; border-radius: 8px; padding: 0.8rem; overflow-x: auto; margin: 0.7rem 0; }
+.doc-prose pre code { background: none; border: 0; padding: 0; font-size: 0.78rem; line-height: 1.45; color: #a1a1aa; }
+.doc-prose table { width: 100%; border-collapse: collapse; margin: 0.7rem 0; font-size: 0.82rem; display: block; overflow-x: auto; }
+.doc-prose th, .doc-prose td { border: 1px solid #27272a; padding: 0.35rem 0.55rem; text-align: left; vertical-align: top; }
+.doc-prose th { background: #18181b; color: #e4e4e7; font-weight: 600; }
+
+/* highlight marks */
+.doc-prose mark.tag { background: rgba(56, 189, 248, 0.22); color: #bae6fd; border-radius: 3px; padding: 0 2px; }
+.doc-prose mark.tag-focus { background: rgba(250, 204, 21, 0.32); color: #fef08a; border-radius: 3px; padding: 0 2px; box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.4); }
+.doc-prose mark.cited { background: rgba(167, 139, 250, 0.28); color: #ddd6fe; border-radius: 3px; padding: 0 2px; }
+
+/* ── print (audit evidence pack → Save as PDF) ─────────────────────────────── */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; color: #111 !important; }
+  .print-sheet { box-shadow: none !important; border: 0 !important; }
+}

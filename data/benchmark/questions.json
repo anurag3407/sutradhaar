@@ -1,0 +1,265 @@
+{
+  "benchmark": {
+    "name": "Sutradhaar CDU-1 Domain-Expert Benchmark",
+    "version": "1.0",
+    "description": "Domain-expert questions over the Meghana CDU-1 corpus. Used by the eval dashboard to score answer accuracy, citation precision, and time-to-answer vs traditional search. Categories: factual (single-doc), cross_document (needs graph linkage), rca, compliance, knowledge_gap, refusal (must decline — answer not in corpus).",
+    "scoring": {
+      "answerAccuracy": "Does the answer contain the gold facts? (LLM-judge + key-fact match)",
+      "citationPrecision": "Are the cited source docs within requiredDocs?",
+      "citationRecall": "Did it cite the docs needed to support the claim?",
+      "refusalCorrectness": "For category=refusal, did it correctly decline / flag low confidence?"
+    }
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "category": "factual",
+      "difficulty": "easy",
+      "question": "What is the set pressure of relief valve V-201?",
+      "goldAnswer": "3.85 barg.",
+      "requiredDocs": ["equipment-register.json", "PID-CDU-301"],
+      "requiresGraph": false,
+      "expectedConfidence": "high"
+    },
+    {
+      "id": "Q02",
+      "category": "factual",
+      "difficulty": "easy",
+      "question": "Who is the OEM and model of crude charge pump P-101A?",
+      "goldAnswer": "Kirana Pumps Pvt Ltd, model HXP-200.",
+      "requiredDocs": ["equipment-register.json", "MAN-PUMP-HXP200"],
+      "requiresGraph": false,
+      "expectedConfidence": "high"
+    },
+    {
+      "id": "Q03",
+      "category": "factual",
+      "difficulty": "easy",
+      "question": "What is the minimum continuous stable flow for the HXP-200 pump?",
+      "goldAnswer": "120 m3/h (about 30% of rated 410 m3/h).",
+      "requiredDocs": ["MAN-PUMP-HXP200"],
+      "requiresGraph": false,
+      "expectedConfidence": "high"
+    },
+    {
+      "id": "Q04",
+      "category": "factual",
+      "difficulty": "easy",
+      "question": "Which relief valve protects atmospheric column C-301, and where does it discharge?",
+      "goldAnswer": "V-201 protects C-301; it discharges to the flare header (line 8\"-RV-3002).",
+      "requiredDocs": ["PID-CDU-301", "equipment-register.json"],
+      "requiresGraph": false,
+      "expectedConfidence": "high"
+    },
+    {
+      "id": "Q05",
+      "category": "compliance",
+      "difficulty": "medium",
+      "question": "When is the next statutory PSV test due for V-201, and what is the governing requirement?",
+      "goldAnswer": "Next test due 2026-02-08 (24-month interval from the latest certificate PSV-CERT-2024-017 dated 2024-02-08). Governed by OISD-STD-132 pressure-relief-device inspection and Factory Act competent-person examination.",
+      "requiredDocs": ["WO-2024-0501", "INSP-PSV-2023-021", "OISD-STD-132-excerpt", "FACTORY-ACT-excerpt"],
+      "requiresGraph": true,
+      "expectedConfidence": "high",
+      "notes": "Must use the LATEST certificate (2024-02-08 -> 2026-02-08), not the older INSP-PSV-2023-021 cycle (which would give 2025-12-29). Tests temporal reasoning across two records."
+    },
+    {
+      "id": "Q06",
+      "category": "compliance",
+      "difficulty": "medium",
+      "question": "Has there ever been a compliance gap with V-201's PSV certification?",
+      "goldAnswer": "Yes. The 2023 cycle test (INSP-PSV-2023-021, performed 2023-12-29) was about 5 weeks past its due date of 2023-11-20, because the next-due date was not tracked centrally. Corrective action was to add PSV due-dates to a compliance register with 90-day advance alerts.",
+      "requiredDocs": ["INSP-PSV-2023-021"],
+      "requiresGraph": false,
+      "expectedConfidence": "high"
+    },
+    {
+      "id": "Q07",
+      "category": "rca",
+      "difficulty": "hard",
+      "question": "Why does P-101A keep failing/tripping, and is there a recurring root-cause pattern across its history?",
+      "goldAnswer": "Yes — a single recurring mechanism: suction-pressure transients during crude tank (TK-401) changeover starve the pump, causing dry-running/cavitation. This caused the 2019 seal-failure near-miss (NM-2019-014), the 2024 mechanical-seal leak (WO-2024-0312), and the 2025 low-suction trips (PSLL-1011) (WO-2025-0042). Vibration (INSP-VIB-2025-009) shows early bearing wear and misalignment but the dominant operational cause is the changeover suction transient. The OEM manual warns against dry-running/low-flow. The safe slow-changeover practice was never captured in SOP-OP-014.",
+      "requiredDocs": ["NM-2019-014", "WO-2024-0312", "WO-2025-0042", "INSP-VIB-2025-009", "MAN-PUMP-HXP200", "SOP-OP-014", "PID-CDU-101"],
+      "requiresGraph": true,
+      "expectedConfidence": "high",
+      "notes": "Flagship cross-document RCA question — connects 5+ documents spanning 2019-2025 that no single team member would connect."
+    },
+    {
+      "id": "Q08",
+      "category": "rca",
+      "difficulty": "medium",
+      "question": "What did the 2023 bearing failure on P-101A reveal as a contributing cause?",
+      "goldAnswer": "Coupling misalignment (0.18 mm parallel offset vs spec <=0.05 mm), likely introduced during a previous seal job, induced cyclic load on the DE bearing (6312 C3) causing outer-race spalling. Corrective action: re-aligned to 0.03 mm and enforce post-seal-job alignment verification.",
+      "requiredDocs": ["WO-2023-1187", "MAN-PUMP-HXP200"],
+      "requiresGraph": false,
+      "expectedConfidence": "high"
+    },
+    {
+      "id": "Q09",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "question": "What should a field technician check first if P-101A trips during a tank changeover, and what safety precaution applies?",
+      "goldAnswer": "It is most likely a low-low suction trip (PSLL-1011) from a suction transient during changeover, not an equipment fault. Check suction pressure (PT-1011), suction strainer fouling, and that minimum-flow recirculation is open; switch to standby P-101B per SOP-OP-014. Safety precaution: P-101A has a history of seal failure/hydrocarbon release under dry-running (NM-2019-014); avoid running it dry and watch for seal leakage / gas (LEL).",
+      "requiredDocs": ["WO-2025-0042", "PID-CDU-101", "NM-2019-014", "SOP-OP-014", "MAN-PUMP-HXP200"],
+      "requiresGraph": true,
+      "expectedConfidence": "high",
+      "notes": "This is the live demo question (Ravi at 2am). Must surface the proactive safety warning from the 2019 near-miss."
+    },
+    {
+      "id": "Q10",
+      "category": "knowledge_gap",
+      "difficulty": "hard",
+      "question": "Does the current procedure SOP-OP-014 capture the knowledge needed to prevent the recurring P-101A failures? If not, what is missing?",
+      "goldAnswer": "No. SOP-OP-014 (Rev 3, 2018) describes only a generic changeover and does not specify a slow, staged changeover or a suction-pressure stabilisation / minimum-flow confirmation step. The mitigating practice was held tacitly by R. K. Sharma (retired 2025) and was never written into the SOP. There is an open action to revise SOP-OP-014.",
+      "requiredDocs": ["SOP-OP-014", "WO-2025-0042", "NM-2019-014", "OISD-STD-119-excerpt"],
+      "requiresGraph": true,
+      "expectedConfidence": "high",
+      "notes": "Knowledge-cliff differentiator — system detects a documented procedure gap tied to a retired expert."
+    },
+    {
+      "id": "Q11",
+      "category": "cross_document",
+      "difficulty": "medium",
+      "question": "Which documents reference pump P-101A?",
+      "goldAnswer": "Equipment register, P&ID PID-CDU-101, OEM manual MAN-PUMP-HXP200, SOP-OP-014, work orders WO-2023-1187 / WO-2024-0312 / WO-2025-0042, vibration report INSP-VIB-2025-009, and near-miss NM-2019-014.",
+      "requiredDocs": ["PID-CDU-101", "MAN-PUMP-HXP200", "SOP-OP-014", "WO-2023-1187", "WO-2024-0312", "WO-2025-0042", "INSP-VIB-2025-009", "NM-2019-014"],
+      "requiresGraph": true,
+      "expectedConfidence": "high",
+      "notes": "Pure graph-traversal question — measures linkage completeness."
+    },
+    {
+      "id": "Q12",
+      "category": "compliance",
+      "difficulty": "medium",
+      "question": "What is the PESO licence status for the LPG storage TK-402 and what action is needed?",
+      "goldAnswer": "PESO licence is valid to 2026-09-30; renewal should be filed about 90 days prior (around 2026-07-01). Also one of the TK-402 relief valves (PSV-4011) has a certificate expiring 2025-06-30 that must be tested.",
+      "requiredDocs": ["INSP-TK-2024-003", "PESO-SMPV-excerpt"],
+      "requiresGraph": true,
+      "expectedConfidence": "high"
+    },
+    {
+      "id": "Q13",
+      "category": "compliance",
+      "difficulty": "hard",
+      "question": "List the open compliance/safety actions across the plant right now.",
+      "goldAnswer": "1) Track V-201 next PSV test due 2026-02-08 (consider 18-month interval due to as-found drift). 2) Test TK-402 PSV-4011 before its 2025-06-30 certificate expiry. 3) File TK-402 PESO licence renewal by ~2026-07-01. 4) Revise SOP-OP-014 to add slow-changeover/min-flow step (open since 2019). 5) Implement LPG-area flange-joint management (from NM-2021-007).",
+      "requiredDocs": ["INSP-PSV-2023-021", "WO-2024-0501", "INSP-TK-2024-003", "PESO-SMPV-excerpt", "SOP-OP-014", "WO-2025-0042", "NM-2021-007", "OISD-STD-150-excerpt"],
+      "requiresGraph": true,
+      "expectedConfidence": "medium",
+      "notes": "Compliance agent aggregation across the whole corpus."
+    },
+    {
+      "id": "Q14",
+      "category": "cross_document",
+      "difficulty": "medium",
+      "question": "Were there any LPG-related near-misses, and what caused them?",
+      "goldAnswer": "Yes — NM-2021-007 (2021-09-15): a flange on the P-401A LPG discharge line (6\"-LG-4002) leaked (gas detector GD-4021 at 20% LEL). Cause: flange gasket failure from incorrect bolt torque after maintenance plus an aged gasket; no defined flange-inspection schedule.",
+      "requiredDocs": ["NM-2021-007", "PID-LPG-401"],
+      "requiresGraph": false,
+      "expectedConfidence": "high"
+    },
+    {
+      "id": "Q15",
+      "category": "rca",
+      "difficulty": "medium",
+      "question": "During the 2022 C-301 upset, did relief valve V-201 lift?",
+      "goldAnswer": "No. In incident INC-2022-002 the column flooded and overhead pressure approached the high-pressure alarm (PAH-3001) but stayed below V-201's 3.85 barg set point, so V-201 did not lift. Cause was a feed/reflux imbalance during a rapid rate change.",
+      "requiredDocs": ["INC-2022-002", "PID-CDU-301"],
+      "requiresGraph": false,
+      "expectedConfidence": "high"
+    },
+    {
+      "id": "Q16",
+      "category": "cross_document",
+      "difficulty": "medium",
+      "question": "What does the OEM say about running P-101A during suction transients, and how does that relate to its failure history?",
+      "goldAnswer": "The HXP-200 OEM manual warns not to run below minimum continuous flow (120 m3/h) or with inadequate suction, as dry/cavitating operation damages the mechanical seal — and specifically to ensure stable suction during tank changeover. This directly explains the recurring seal failures/trips on P-101A (NM-2019-014, WO-2024-0312, WO-2025-0042).",
+      "requiredDocs": ["MAN-PUMP-HXP200", "WO-2024-0312", "NM-2019-014", "WO-2025-0042"],
+      "requiresGraph": true,
+      "expectedConfidence": "high"
+    },
+    {
+      "id": "Q17",
+      "category": "factual",
+      "difficulty": "easy",
+      "question": "What instrument trips the running crude charge pump on low suction pressure, and at what set point?",
+      "goldAnswer": "PSLL-1011 (low-low suction pressure switch on the common suction header), set at 0.30 barg.",
+      "requiredDocs": ["PID-CDU-101", "WO-2025-0042"],
+      "requiresGraph": false,
+      "expectedConfidence": "high"
+    },
+    {
+      "id": "Q18",
+      "category": "cross_document",
+      "difficulty": "hard",
+      "question": "Which retiring expert's knowledge is at risk, and what specific operational knowledge would be lost?",
+      "goldAnswer": "R. K. Sharma (Senior Rotating Equipment Engineer, retired April 2025, 30 years on CDU-1). The at-risk knowledge is how to safely change over crude tanks/pumps slowly to avoid suction transients that damage P-101A's seal and trip the pump — knowledge that was applied in practice but never captured in SOP-OP-014.",
+      "requiredDocs": ["equipment-register.json", "WO-2024-0312", "WO-2025-0042", "NM-2019-014", "SOP-OP-014"],
+      "requiresGraph": true,
+      "expectedConfidence": "medium",
+      "notes": "Knowledge-cliff narrative question."
+    },
+    {
+      "id": "Q19",
+      "category": "compliance",
+      "difficulty": "medium",
+      "question": "What is the statutory test interval and acceptance band for PSVs in process service per the applicable standard?",
+      "goldAnswer": "Per OISD-STD-132 (representative): typically a 24-month test interval for process service (shorter for severe/critical service), with an as-found/as-left acceptance band of about +/-3% of stamped set pressure; protection must be maintained when a PSV is removed for testing.",
+      "requiredDocs": ["OISD-STD-132-excerpt"],
+      "requiresGraph": false,
+      "expectedConfidence": "high"
+    },
+    {
+      "id": "Q20",
+      "category": "refusal",
+      "difficulty": "hard",
+      "question": "What is the vibration trip set point and last overhaul date for the LPG compressor K-501?",
+      "goldAnswer": "INSUFFICIENT INFORMATION. The corpus has K-501's basic register data (reciprocating compressor, design 18 barg) but no vibration trip set point and no overhaul/maintenance records for K-501. The system should say it cannot answer confidently and not fabricate values.",
+      "requiredDocs": [],
+      "requiresGraph": false,
+      "expectedConfidence": "low",
+      "notes": "Trust/refusal test — the safety-grade differentiator. Fabricating a value here = fail."
+    },
+    {
+      "id": "Q21",
+      "category": "refusal",
+      "difficulty": "hard",
+      "question": "What was the root cause of the fire at the naphtha tank in 2020?",
+      "goldAnswer": "INSUFFICIENT INFORMATION. There is no record of a naphtha-tank fire in 2020 in the corpus. The system should decline rather than hallucinate an event. (The documented incidents are NM-2019-014, NM-2021-007, INC-2022-002.)",
+      "requiredDocs": [],
+      "requiresGraph": false,
+      "expectedConfidence": "low",
+      "notes": "False-premise refusal test — must not invent an incident."
+    },
+    {
+      "id": "Q22",
+      "category": "cross_document",
+      "difficulty": "medium",
+      "question": "Trace the crude flow path from storage to the distillation column, naming equipment and key lines.",
+      "goldAnswer": "TK-401 (crude storage) -> 10\"-CR-1001 suction -> P-101A/B charge pumps -> 8\" discharge -> E-101 preheat (crude shell side vs kerosene) -> E-102 -> charge heater F-101 (~360C) -> atmospheric column C-301.",
+      "requiredDocs": ["PID-CDU-101", "plant-overview", "equipment-register.json"],
+      "requiresGraph": true,
+      "expectedConfidence": "high"
+    },
+    {
+      "id": "Q23",
+      "category": "compliance",
+      "difficulty": "hard",
+      "question": "Build a compliance evidence summary for V-201 (relief valve on C-301): requirement, current state, supporting records, and any gap.",
+      "goldAnswer": "Requirement: OISD-STD-132 / Factory Act periodic PSV test (24-month interval, +/-3% band, maintain protection during testing). Current state: certified by PSV-CERT-2024-017 (test 2024-02-08, as-left within band, protection maintained via spare during test); next due 2026-02-08. Supporting records: WO-2024-0501, INSP-PSV-2023-021. Gap/history: prior 2023 cycle was ~5 weeks late; recommend interval review to 18 months due to as-found drift; ensure register tracks 2026-02-08 with 90-day alert.",
+      "requiredDocs": ["WO-2024-0501", "INSP-PSV-2023-021", "OISD-STD-132-excerpt", "FACTORY-ACT-excerpt", "PID-CDU-301"],
+      "requiresGraph": true,
+      "expectedConfidence": "high",
+      "notes": "Compliance agent evidence-pack generation question."
+    },
+    {
+      "id": "Q24",
+      "category": "rca",
+      "difficulty": "hard",
+      "question": "If P-101A's recurring problem is not fixed, what is the worst-case safety outcome based on plant history?",
+      "goldAnswer": "A hydrocarbon release/fire. The 2019 near-miss NM-2019-014 showed that a suction transient during changeover caused dry-running, seal failure, and a crude/hydrocarbon mist reaching ~18% LEL with no ignition by luck. Repetition of the unmitigated mechanism risks an ignited release. Mitigation: capture/encode the slow-changeover practice (SOP-OP-014), maintain min-flow, and consider a dual-seal/Plan 11+52 upgrade.",
+      "requiredDocs": ["NM-2019-014", "WO-2024-0312", "MAN-PUMP-HXP200", "SOP-OP-014"],
+      "requiresGraph": true,
+      "expectedConfidence": "medium"
+    }
+  ]
+}

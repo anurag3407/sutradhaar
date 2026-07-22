@@ -3,7 +3,7 @@
  * equipment tags / regulation codes / intent / search queries out of a question
  * so we can do a targeted graph hop + vector search.
  */
-import { getAnthropic } from "../anthropic";
+import { generateStructuredOutput } from "../ai";
 import { MODELS } from "../models";
 
 export const INTENTS = [
@@ -23,37 +23,38 @@ export interface RetrievalPlan {
   searchQueries: string[];
 }
 
-const PLAN_SCHEMA = {
-  type: "object",
-  additionalProperties: false,
-  properties: {
-    equipmentTags: { type: "array", items: { type: "string" } },
-    regulationCodes: { type: "array", items: { type: "string" } },
-    intent: { type: "string", enum: [...INTENTS] },
-    searchQueries: { type: "array", items: { type: "string" } },
+const PLAN_SCHEMA_DESC = JSON.stringify(
+  {
+    equipmentTags: ["string (e.g. P-101A)"],
+    regulationCodes: ["string"],
+    intent: INTENTS,
+    searchQueries: ["string"],
   },
-  required: ["equipmentTags", "regulationCodes", "intent", "searchQueries"],
-} as const;
+  null,
+  2,
+);
+
+const SYSTEM_PROMPT =
+  "You plan retrieval for an industrial plant knowledge assistant (refinery CDU). " +
+  "From the user's question, extract: equipment tags explicitly mentioned or strongly implied " +
+  "(e.g. P-101A, V-201, C-301, TK-402); any regulation codes (OISD-STD-132, PESO, Factory Act); " +
+  "the intent; and 1-3 concise search queries that would retrieve supporting passages. " +
+  "Only include tags/codes actually referenced or strongly implied — do not guess.";
 
 export async function planRetrieval(question: string): Promise<RetrievalPlan> {
-  const client = getAnthropic();
-  const resp = await client.messages.create({
+  const { data } = await generateStructuredOutput<RetrievalPlan>({
+    system: SYSTEM_PROMPT,
+    prompt: question,
+    schemaDescription: PLAN_SCHEMA_DESC,
     model: MODELS.extract,
-    max_tokens: 400,
-    system:
-      "You plan retrieval for an industrial plant knowledge assistant (refinery CDU). " +
-      "From the user's question, extract: equipment tags explicitly mentioned or strongly implied " +
-      "(e.g. P-101A, V-201, C-301, TK-402); any regulation codes (OISD-STD-132, PESO, Factory Act); " +
-      "the intent; and 1-3 concise search queries that would retrieve supporting passages. " +
-      "Only include tags/codes actually referenced or strongly implied — do not guess.",
-    messages: [{ role: "user", content: question }],
-    output_config: { format: { type: "json_schema", schema: PLAN_SCHEMA } },
-  } as never);
+  });
 
-  const block = resp.content.find((b) => b.type === "text");
-  const json = block && "text" in block ? block.text : "{}";
-  const plan = JSON.parse(json) as RetrievalPlan;
-  // normalise tags
-  plan.equipmentTags = (plan.equipmentTags ?? []).map((t) => t.trim().toUpperCase());
+  const plan: RetrievalPlan = {
+    equipmentTags: (data.equipmentTags ?? []).map((t) => t.trim().toUpperCase()),
+    regulationCodes: data.regulationCodes ?? [],
+    intent: data.intent ?? "factual",
+    searchQueries: data.searchQueries ?? [question],
+  };
+
   return plan;
 }

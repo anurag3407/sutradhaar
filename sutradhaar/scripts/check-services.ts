@@ -6,7 +6,7 @@ import dotenv from "dotenv";
 dotenv.config({ path: ".env.local" });
 dotenv.config();
 
-import { getAnthropic } from "../src/lib/anthropic";
+import { listModels, getAIProviderConfig } from "../src/lib/ai";
 import { embedOne } from "../src/lib/embeddings";
 import { runRead, closeDriver } from "../src/lib/neo4j";
 import { getSql, closeSql } from "../src/lib/db";
@@ -21,13 +21,14 @@ async function check(name: string, fn: () => Promise<string>) {
 }
 
 async function main() {
-  await check("Anthropic", async () => {
-    const models = await getAnthropic().models.list();
-    return `ok (${models.data.length} models visible)`;
+  await check("AI Provider", async () => {
+    const config = getAIProviderConfig();
+    const models = await listModels();
+    return `ok (${config.model} @ ${config.baseUrl}, ${models.length} models visible)`;
   });
-  await check("Voyage", async () => {
+  await check("Embeddings", async () => {
     const v = await embedOne("ping", "query");
-    return `ok (embedding dim ${v.length})`;
+    return `ok (dim ${v.length})`;
   });
   await check("Neo4j", async () => {
     const r = await runRead("RETURN 1 AS ok");

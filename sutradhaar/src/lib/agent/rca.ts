@@ -8,7 +8,7 @@
  * cited. Streams like the Copilot; grounded in graph + vector evidence with a
  * deterministic failure timeline.
  */
-import { getAnthropic, ADAPTIVE_THINKING, AGENT_EFFORT } from "../anthropic";
+import { streamLLM } from "../ai";
 import { MODELS } from "../models";
 import { gatherEvidenceForTags } from "../retrieve/gather";
 import { buildTimeline, type TimelineEvent } from "../data/timeline";
@@ -80,13 +80,9 @@ export async function* runRCA(tagInput: string): AsyncGenerator<RCAEvent> {
     return;
   }
 
-  const docBlocks = ev.documents.map((d) => ({
-    type: "document" as const,
-    source: { type: "text" as const, media_type: "text/plain" as const, data: d.text.slice(0, MAX_DOC_CHARS) },
-    title: d.docId,
-    context: `${d.docType}: ${d.title}`,
-    citations: { enabled: true },
-  }));
+  const docText = ev.documents
+    .map((d) => `DOCUMENT [${d.docId}] (${d.docType}: ${d.title}):\n${d.text.slice(0, MAX_DOC_CHARS)}`)
+    .join("\n\n");
 
   const factsBlock = ev.facts.length
     ? `CROSS-DOCUMENT GRAPH FACTS:\n${ev.facts.map((f) => `- ${f}`).join("\n")}`
@@ -95,38 +91,24 @@ export async function* runRCA(tagInput: string): AsyncGenerator<RCAEvent> {
     ? `FAILURE TIMELINE (chronological):\n${timeline.map((e) => `- ${e.date} [${e.docId}] ${e.title}: ${e.summary}`).join("\n")}`
     : "FAILURE TIMELINE: (no dated events found)";
 
+  const prompt = `${docText}\n\n${factsBlock}\n\n${timelineBlock}\n\nProduce the root-cause analysis for ${tag}. Use only the sources above and cite [DOC-ID] inline.`;
+
   yield { type: "status", message: "Reasoning over the failure history…" };
 
-  const client = getAnthropic();
   let report = "";
   try {
-    const stream = client.messages.stream({
+    const stream = streamLLM({
+      system: SYSTEM_PROMPT,
+      prompt,
       model: MODELS.agent,
-      max_tokens: 2600,
-      thinking: ADAPTIVE_THINKING,
-      output_config: AGENT_EFFORT,
-      system: [{ type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
-      messages: [
-        {
-          role: "user",
-          content: [
-            ...docBlocks,
-            { type: "text", text: factsBlock },
-            { type: "text", text: timelineBlock },
-            { type: "text", text: `Produce the root-cause analysis for ${tag}. Use only the sources above and cite [DOC-ID] inline.` },
-          ],
-        },
-      ],
-    } as never);
+    });
 
-    for await (const event of stream as unknown as AsyncIterable<{ type: string; delta?: { type?: string; text?: string; thinking?: string } }>) {
-      if (event.type === "content_block_delta" && event.delta) {
-        if (event.delta.type === "thinking_delta" && event.delta.thinking) {
-          yield { type: "reasoning", text: event.delta.thinking };
-        } else if (event.delta.type === "text_delta" && event.delta.text) {
-          report += event.delta.text;
-          yield { type: "delta", text: event.delta.text };
-        }
+    for await (const chunk of stream) {
+      if (chunk.type === "reasoning") {
+        yield { type: "reasoning", text: chunk.text };
+      } else if (chunk.type === "delta") {
+        report += chunk.text;
+        yield { type: "delta", text: chunk.text };
       }
     }
   } catch (e) {

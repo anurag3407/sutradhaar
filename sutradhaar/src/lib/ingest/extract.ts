@@ -11,7 +11,7 @@
  */
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { getAnthropic } from "../anthropic";
+import { generateStructuredOutput } from "../ai";
 import { MODELS } from "../models";
 import { EXTRACTION_SCHEMA, type Extraction } from "./types";
 
@@ -29,43 +29,7 @@ Rules:
 
 Critical: extract ONLY what is supported by the document. Do not invent tags, values, dates, or relationships. If something is absent, return an empty array. Accuracy and provenance matter more than completeness.`;
 
-const IMAGE_MEDIA: Record<string, string> = {
-  ".png": "image/png",
-  ".jpg": "image/jpeg",
-  ".jpeg": "image/jpeg",
-  ".webp": "image/webp",
-  ".gif": "image/gif",
-};
-
-type ContentBlock =
-  | { type: "text"; text: string }
-  | { type: "document"; source: { type: "base64"; media_type: string; data: string } }
-  | { type: "image"; source: { type: "base64"; media_type: string; data: string } };
-
-/** Build Claude content blocks for a file, plus the plain text (for chunking). */
-export async function buildContent(
-  filePath: string,
-): Promise<{ blocks: ContentBlock[]; rawText: string }> {
-  const ext = path.extname(filePath).toLowerCase();
-
-  if (ext === ".pdf") {
-    const data = (await fs.readFile(filePath)).toString("base64");
-    return {
-      blocks: [{ type: "document", source: { type: "base64", media_type: "application/pdf", data } }],
-      rawText: "", // PDF text is read by Claude; chunking falls back to the summary/findings
-    };
-  }
-  if (IMAGE_MEDIA[ext]) {
-    const data = (await fs.readFile(filePath)).toString("base64");
-    return {
-      blocks: [{ type: "image", source: { type: "base64", media_type: IMAGE_MEDIA[ext], data } }],
-      rawText: "",
-    };
-  }
-  // text / markdown / json / csv
-  const rawText = await fs.readFile(filePath, "utf8");
-  return { blocks: [{ type: "text", text: rawText }], rawText };
-}
+const EXTRACTION_SCHEMA_DESC = JSON.stringify(EXTRACTION_SCHEMA, null, 2);
 
 export interface ExtractResult {
   extraction: Extraction;
@@ -77,41 +41,26 @@ export async function extractFromFile(
   filePath: string,
   docId: string,
 ): Promise<ExtractResult & { rawText: string }> {
-  const client = getAnthropic();
-  const { blocks, rawText } = await buildContent(filePath);
+  let rawText = "";
+  try {
+    rawText = await fs.readFile(filePath, "utf8");
+  } catch {
+    rawText = `Document ID: ${docId}`;
+  }
 
-  const resp = await client.messages.create({
+  const prompt = `This document's id is "${docId}". Extract the structured knowledge per the schema from the content below:\n\n${rawText.slice(0, 15000)}`;
+
+  const { data, usage } = await generateStructuredOutput<Extraction>({
+    system: SYSTEM_PROMPT,
+    prompt,
+    schemaDescription: EXTRACTION_SCHEMA_DESC,
     model: MODELS.extract,
-    max_tokens: 8000,
-    system: [
-      { type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } },
-    ],
-    messages: [
-      {
-        role: "user",
-        content: [
-          ...blocks,
-          {
-            type: "text",
-            text: `This document's id is "${docId}". Extract the structured knowledge per the schema.`,
-          },
-        ],
-      },
-    ],
-    output_config: { format: { type: "json_schema", schema: EXTRACTION_SCHEMA } },
-  } as never);
-
-  const block = resp.content.find((b) => b.type === "text");
-  const jsonText = block && "text" in block ? block.text : "{}";
-  const extraction = JSON.parse(jsonText) as Extraction;
+  });
 
   return {
-    extraction,
+    extraction: data,
     rawText,
     model: MODELS.extract,
-    usage: {
-      input_tokens: resp.usage.input_tokens,
-      output_tokens: resp.usage.output_tokens,
-    },
+    usage,
   };
 }

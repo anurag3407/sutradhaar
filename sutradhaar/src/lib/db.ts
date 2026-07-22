@@ -9,7 +9,11 @@ let _sql: ReturnType<typeof postgres> | null = null;
 
 export function getSql() {
   if (!_sql) {
-    _sql = postgres(env.databaseUrl(), {
+    const url = env.databaseUrl();
+    if (url.includes("xxxxxx") || url.includes("your-password")) {
+      throw new Error("Database URL is unconfigured (placeholder credentials).");
+    }
+    _sql = postgres(url, {
       // Supabase requires SSL; `prepare:false` keeps us compatible with the
       // transaction pooler (pgbouncer) as well as the direct connection.
       ssl: "require",

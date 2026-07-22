@@ -6,7 +6,7 @@
  * be pushed to operational teams before similar conditions recur. Runs on demand
  * here; designed to run as a scheduled job (see src/lib/jobs/proactive-scan.ts).
  */
-import { getAnthropic, ADAPTIVE_THINKING, AGENT_EFFORT } from "../anthropic";
+import { streamLLM } from "../ai";
 import { MODELS } from "../models";
 import { gatherEvidenceForTags } from "../retrieve/gather";
 import { detectPatterns, type SystemicPattern } from "../data/patterns";
@@ -63,45 +63,28 @@ export async function* runLessons(): AsyncGenerator<LessonsEvent> {
     return;
   }
 
-  const docBlocks = docs.map((d) => ({
-    type: "document" as const,
-    source: { type: "text" as const, media_type: "text/plain" as const, data: d.text.slice(0, MAX_DOC_CHARS) },
-    title: d.docId,
-    context: `${d.docType}: ${d.title}`,
-    citations: { enabled: true },
-  }));
+  const docText = docs
+    .map((d) => `DOCUMENT [${d.docId}] (${d.docType}: ${d.title}):\n${d.text.slice(0, MAX_DOC_CHARS)}`)
+    .join("\n\n");
 
   const patternBlock = patterns.length
     ? `DETECTED PATTERNS (deterministic):\n${patterns.map((p) => `- ${p.tag}: ${p.insight} Events: ${p.events.map((e) => `${e.date}/${e.docId}`).join(", ")}.`).join("\n")}`
     : "DETECTED PATTERNS: (none)";
 
+  const prompt = `${docText}\n\n${patternBlock}\n\nProduce the lessons-learned brief and proactive warnings. Use only the sources above and cite [DOC-ID] inline.`;
+
   yield { type: "status", message: "Synthesising lessons & proactive warnings…" };
 
-  const client = getAnthropic();
   try {
-    const stream = client.messages.stream({
+    const stream = streamLLM({
+      system: SYSTEM_PROMPT,
+      prompt,
       model: MODELS.agent,
-      max_tokens: 2200,
-      thinking: ADAPTIVE_THINKING,
-      output_config: AGENT_EFFORT,
-      system: [{ type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
-      messages: [
-        {
-          role: "user",
-          content: [
-            ...docBlocks,
-            { type: "text", text: patternBlock },
-            { type: "text", text: "Produce the lessons-learned brief and proactive warnings. Use only the sources above and cite [DOC-ID] inline." },
-          ],
-        },
-      ],
-    } as never);
+    });
 
-    for await (const event of stream as unknown as AsyncIterable<{ type: string; delta?: { type?: string; text?: string; thinking?: string } }>) {
-      if (event.type === "content_block_delta" && event.delta) {
-        if (event.delta.type === "thinking_delta" && event.delta.thinking) yield { type: "reasoning", text: event.delta.thinking };
-        else if (event.delta.type === "text_delta" && event.delta.text) yield { type: "delta", text: event.delta.text };
-      }
+    for await (const chunk of stream) {
+      if (chunk.type === "reasoning") yield { type: "reasoning", text: chunk.text };
+      else if (chunk.type === "delta") yield { type: "delta", text: chunk.text };
     }
   } catch (e) {
     yield { type: "error", message: `Synthesis failed: ${(e as Error).message}` };

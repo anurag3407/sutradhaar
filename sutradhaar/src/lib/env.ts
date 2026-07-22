@@ -18,8 +18,19 @@ function optional(name: string, fallback = ""): string {
 }
 
 export const env = {
-  anthropicApiKey: () => required("ANTHROPIC_API_KEY"),
-  voyageApiKey: () => required("VOYAGE_API_KEY"),
+  aiProvider: () => ({
+    apiKey: optional("AI_PROVIDER_API_KEY", optional("ANTHROPIC_API_KEY")),
+    baseUrl: optional("AI_PROVIDER_BASE_URL", "https://router.bynara.id/v1"),
+    model: optional("AI_MODEL", "grok-4.5"),
+  }),
+  anthropicApiKey: () => optional("ANTHROPIC_API_KEY", optional("AI_PROVIDER_API_KEY")),
+  embeddingsProvider: () => ({
+    provider: optional("EMBEDDING_PROVIDER", process.env.COHERE_API_KEY ? "cohere" : "voyage"),
+    cohereApiKey: optional("COHERE_API_KEY"),
+    voyageApiKey: optional("VOYAGE_API_KEY"),
+    model: optional("EMBEDDING_MODEL"),
+  }),
+  voyageApiKey: () => optional("VOYAGE_API_KEY"),
   neo4j: () => ({
     uri: required("NEO4J_URI"),
     username: required("NEO4J_USERNAME"),
@@ -27,7 +38,7 @@ export const env = {
   }),
   supabase: () => ({
     url: required("NEXT_PUBLIC_SUPABASE_URL"),
-    anonKey: required("NEXT_PUBLIC_SUPABASE_ANON_KEY"),
+    anonKey: optional("NEXT_PUBLIC_SUPABASE_ANON_KEY", optional("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY")),
     serviceRoleKey: required("SUPABASE_SERVICE_ROLE_KEY"),
   }),
   databaseUrl: () => required("DATABASE_URL"),

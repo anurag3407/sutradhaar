@@ -16,12 +16,15 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.106.0",
+    "@langchain/core": "^1.2.3",
+    "@langchain/openai": "^1.5.5",
     "@supabase/supabase-js": "^2.108.2",
     "d3-force": "^3.0.0",
     "dotenv": "^17.4.2",
     "marked": "^18.0.5",
     "neo4j-driver": "^6.1.0",
     "next": "16.2.9",
+    "openai": "^6.48.0",
     "postgres": "^3.4.9",
     "react": "19.2.4",
     "react-dom": "19.2.4"

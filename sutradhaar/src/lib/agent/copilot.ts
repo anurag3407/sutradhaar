@@ -9,7 +9,7 @@
  * Exposed as an async generator of typed events; the route handler serialises
  * them to the browser as NDJSON.
  */
-import { getAnthropic, ADAPTIVE_THINKING, AGENT_EFFORT } from "../anthropic";
+import { streamLLM } from "../ai";
 import { MODELS } from "../models";
 import { retrieve, type Evidence } from "../retrieve/retrieve";
 import { finalizeConfidence, INSUFFICIENT_MARKER } from "./confidence";
@@ -97,82 +97,33 @@ export async function* runCopilot(question: string): AsyncGenerator<CopilotEvent
     return;
   }
 
-  // Build citation-enabled document blocks + a graph-facts block.
-  const docBlocks = ev.documents.map((d) => ({
-    type: "document" as const,
-    source: {
-      type: "text" as const,
-      media_type: "text/plain" as const,
-      data: d.text.slice(0, MAX_DOC_CHARS),
-    },
-    title: d.docId,
-    context: `${d.docType}: ${d.title}`,
-    citations: { enabled: true },
-  }));
+  const docText = ev.documents
+    .map((d) => `DOCUMENT [${d.docId}] (${d.docType}: ${d.title}):\n${d.text.slice(0, MAX_DOC_CHARS)}`)
+    .join("\n\n");
 
   const graphBlock = ev.graphFacts.length
     ? `CROSS-DOCUMENT GRAPH FACTS (from the knowledge graph):\n${ev.graphFacts.map((f) => `- ${f}`).join("\n")}`
     : "CROSS-DOCUMENT GRAPH FACTS: (none for the named equipment)";
 
-  const client = getAnthropic();
-  let answer = "";
+  const prompt = `${docText}\n\n${graphBlock}\n\nQUESTION: ${q}\n\nAnswer using only the sources above. Cite document ids inline in [BRACKETS]. If you cannot answer safely from these sources, start with ${INSUFFICIENT_MARKER}.`;
 
+  let answer = "";
   yield { type: "status", message: "Reasoning over sources…" };
 
   try {
-    const stream = client.messages.stream({
+    const stream = streamLLM({
+      system: SYSTEM_PROMPT,
+      prompt,
       model: MODELS.agent,
-      max_tokens: 2000,
-      thinking: ADAPTIVE_THINKING,
-      output_config: AGENT_EFFORT,
-      system: [
-        { type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } },
-      ],
-      messages: [
-        {
-          role: "user",
-          content: [
-            ...docBlocks,
-            { type: "text", text: graphBlock },
-            {
-              type: "text",
-              text: `QUESTION: ${q}\n\nAnswer using only the sources above. Cite document ids inline in [BRACKETS]. If you cannot answer safely from these sources, start with ${INSUFFICIENT_MARKER}.`,
-            },
-          ],
-        },
-      ],
-    } as never);
+    });
 
-    for await (const event of stream as unknown as AsyncIterable<{
-      type: string;
-      delta?: { type?: string; text?: string; thinking?: string };
-    }>) {
-      if (event.type === "content_block_delta" && event.delta) {
-        if (event.delta.type === "thinking_delta" && event.delta.thinking) {
-          yield { type: "reasoning", text: event.delta.thinking };
-        } else if (event.delta.type === "text_delta" && event.delta.text) {
-          answer += event.delta.text;
-          yield { type: "delta", text: event.delta.text };
-        }
+    for await (const chunk of stream) {
+      if (chunk.type === "reasoning") {
+        yield { type: "reasoning", text: chunk.text };
+      } else if (chunk.type === "delta") {
+        answer += chunk.text;
+        yield { type: "delta", text: chunk.text };
       }
-    }
-
-    // Best-effort: collect native Claude citations from the final message.
-    try {
-      const fm = (await (stream as unknown as { finalMessage: () => Promise<{ content: unknown[] }> }).finalMessage());
-      const citations: { docId: string; quote: string }[] = [];
-      for (const block of fm.content as Array<{ type: string; citations?: unknown[] }>) {
-        if (block.type === "text" && Array.isArray(block.citations)) {
-          for (const c of block.citations as Array<{ document_title?: string; cited_text?: string }>) {
-            if (c.cited_text) {
-              citations.push({ docId: c.document_title ?? "", quote: c.cited_text });
-            }
-          }
-        }
-      }
-      if (citations.length) yield { type: "citations", citations };
-    } catch {
-      // native citations are a bonus; inline [DOC-ID] + sources list is the reliable path
     }
   } catch (e) {
     yield { type: "error", message: `Answer generation failed: ${(e as Error).message}` };

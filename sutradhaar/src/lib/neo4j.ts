@@ -9,6 +9,9 @@ let _driver: Driver | null = null;
 export function getDriver(): Driver {
   if (!_driver) {
     const { uri, username, password } = env.neo4j();
+    if (uri.includes("xxxxxx") || username.includes("xxxxxx")) {
+      throw new Error("Neo4j is not configured (placeholder credentials).");
+    }
     _driver = neo4j.driver(uri, neo4j.auth.basic(username, password), {
       disableLosslessIntegers: true, // return plain JS numbers, not Integer{}
     });

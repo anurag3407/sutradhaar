@@ -18,7 +18,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { runCopilot } from "../src/lib/agent/copilot";
 import { INSUFFICIENT_MARKER } from "../src/lib/agent/confidence";
-import { getAnthropic } from "../src/lib/anthropic";
+import { generateStructuredOutput } from "../src/lib/ai";
 import { MODELS } from "../src/lib/models";
 import { closeDriver } from "../src/lib/neo4j";
 import { closeSql } from "../src/lib/db";
@@ -36,25 +36,29 @@ interface BenchQ {
 
 const norm = (d: string) => d.replace(/\.[^.]+$/, "").trim().toLowerCase();
 
-const JUDGE_SCHEMA = {
-  type: "object",
-  additionalProperties: false,
-  properties: { score: { type: "number" }, correct: { type: "boolean" }, reasoning: { type: "string" } },
-  required: ["score", "correct", "reasoning"],
-} as const;
+const JUDGE_SCHEMA_DESC = JSON.stringify(
+  {
+    score: 1.0,
+    correct: true,
+    reasoning: "string",
+  },
+  null,
+  2,
+);
 
 async function judge(question: string, gold: string, answer: string): Promise<{ score: number; correct: boolean; reasoning: string }> {
-  const client = getAnthropic();
-  const resp = await client.messages.create({
-    model: MODELS.extract,
-    max_tokens: 400,
-    system:
-      "You grade an industrial assistant's answer against a gold answer. Score 0..1 for how well it captures the gold key facts (1=all key facts present and correct, 0=wrong/missing). Penalise fabricated specifics. For 'insufficient information' gold answers, a correct refusal scores 1.",
-    messages: [{ role: "user", content: `QUESTION: ${question}\n\nGOLD: ${gold}\n\nANSWER: ${answer}\n\nGrade it.` }],
-    output_config: { format: { type: "json_schema", schema: JUDGE_SCHEMA } },
-  } as never);
-  const block = (resp.content as Array<{ type: string; text?: string }>).find((b) => b.type === "text");
-  return JSON.parse(block?.text ?? '{"score":0,"correct":false,"reasoning":"parse error"}');
+  try {
+    const { data } = await generateStructuredOutput<{ score: number; correct: boolean; reasoning: string }>({
+      system:
+        "You grade an industrial assistant's answer against a gold answer. Score 0..1 for how well it captures the gold key facts (1=all key facts present and correct, 0=wrong/missing). Penalise fabricated specifics. For 'insufficient information' gold answers, a correct refusal scores 1.",
+      prompt: `QUESTION: ${question}\n\nGOLD: ${gold}\n\nANSWER: ${answer}\n\nGrade it.`,
+      schemaDescription: JUDGE_SCHEMA_DESC,
+      model: MODELS.extract,
+    });
+    return data;
+  } catch (err) {
+    return { score: 0, correct: false, reasoning: (err as Error).message };
+  }
 }
 
 async function runOne(q: BenchQ) {

@@ -7,7 +7,7 @@
  * and graph additions (subject–relation–object) to encode it. Structured output
  * via output_config.format — no brittle parsing.
  */
-import { getAnthropic } from "../anthropic";
+import { generateStructuredOutput } from "../ai";
 import { MODELS } from "../models";
 
 export interface CapturedPractice {
@@ -32,46 +32,26 @@ export interface CaptureResult {
   graphAdditions: GraphAddition[];
 }
 
-const CAPTURE_SCHEMA = {
-  type: "object",
-  additionalProperties: false,
-  properties: {
-    summary: { type: "string" },
-    expert: { type: "string" },
-    practices: {
-      type: "array",
-      items: {
-        type: "object",
-        additionalProperties: false,
-        properties: {
-          title: { type: "string" },
-          equipmentTags: { type: "array", items: { type: "string" } },
-          practice: { type: "string" },
-          rationale: { type: "string" },
-          preventsFailure: { type: "string" },
-          fillsGap: { type: "string" },
-        },
-        required: ["title", "equipmentTags", "practice", "rationale", "preventsFailure", "fillsGap"],
+const CAPTURE_SCHEMA_DESC = JSON.stringify(
+  {
+    summary: "string",
+    expert: "string",
+    practices: [
+      {
+        title: "string",
+        equipmentTags: ["string"],
+        practice: "string",
+        rationale: "string",
+        preventsFailure: "string",
+        fillsGap: "string",
       },
-    },
-    proposedSopAddition: {
-      type: "object",
-      additionalProperties: false,
-      properties: { sop: { type: "string" }, section: { type: "string" }, text: { type: "string" } },
-      required: ["sop", "section", "text"],
-    },
-    graphAdditions: {
-      type: "array",
-      items: {
-        type: "object",
-        additionalProperties: false,
-        properties: { from: { type: "string" }, type: { type: "string" }, to: { type: "string" }, note: { type: "string" } },
-        required: ["from", "type", "to", "note"],
-      },
-    },
+    ],
+    proposedSopAddition: { sop: "string", section: "string", text: "string" },
+    graphAdditions: [{ from: "string", type: "string", to: "string", note: "string" }],
   },
-  required: ["summary", "expert", "practices", "proposedSopAddition", "graphAdditions"],
-} as const;
+  null,
+  2,
+);
 
 const SYSTEM_PROMPT = `You capture a retiring industrial expert's tacit operating knowledge from an interview transcript and structure it for a plant knowledge graph (refinery CDU-1).
 
@@ -84,16 +64,11 @@ From the transcript, extract:
 Use ONLY what the transcript supports. Normalise equipment tags to plant convention (e.g. P-101A, TK-401). Be specific and operational — this is replacing knowledge that is about to walk out the door.`;
 
 export async function runCapture(transcript: string): Promise<CaptureResult> {
-  const client = getAnthropic();
-  const resp = await client.messages.create({
-    model: MODELS.extract,
-    max_tokens: 1500,
+  const { data } = await generateStructuredOutput<CaptureResult>({
     system: SYSTEM_PROMPT,
-    messages: [{ role: "user", content: `INTERVIEW TRANSCRIPT:\n\n${transcript}` }],
-    output_config: { format: { type: "json_schema", schema: CAPTURE_SCHEMA } },
-  } as never);
-
-  const block = (resp.content as Array<{ type: string; text?: string }>).find((b) => b.type === "text");
-  const json = block?.text ?? "{}";
-  return JSON.parse(json) as CaptureResult;
+    prompt: `INTERVIEW TRANSCRIPT:\n\n${transcript}`,
+    schemaDescription: CAPTURE_SCHEMA_DESC,
+    model: MODELS.extract,
+  });
+  return data;
 }

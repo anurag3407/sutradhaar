@@ -83,7 +83,7 @@ export default function CapturePage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-5">
       <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
-        <Link href="/" className="text-neutral-400 hover:text-neutral-100">← Copilot</Link>
+        <Link href="/copilot" className="text-neutral-400 hover:text-neutral-100">← Copilot</Link>
         <span className="font-semibold tracking-tight">Expert Knowledge Capture</span>
         <span className="rounded bg-fuchsia-500/15 px-1.5 py-0.5 text-[10px] font-medium text-fuchsia-300 ring-1 ring-fuchsia-500/30">Knowledge Cliff</span>
       </div>

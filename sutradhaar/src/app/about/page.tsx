@@ -106,7 +106,7 @@ export default function AboutPage() {
       </div>
 
       <div className="mt-8 flex flex-wrap gap-2">
-        <Link href="/" className="rounded-lg bg-sky-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-sky-500">Try the Copilot →</Link>
+        <Link href="/copilot" className="rounded-lg bg-sky-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-sky-500">Try the Copilot →</Link>
         <Link href="/graph" className="rounded-lg border border-neutral-700 px-3 py-1.5 text-sm text-neutral-200 hover:border-sky-600">Explore the graph</Link>
         <Link href="/eval" className="rounded-lg border border-neutral-700 px-3 py-1.5 text-sm text-neutral-200 hover:border-sky-600">See the eval numbers</Link>
       </div>

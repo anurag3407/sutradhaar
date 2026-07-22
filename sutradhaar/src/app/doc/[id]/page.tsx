@@ -69,7 +69,7 @@ export default async function DocPage({
       <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
         <Link href="/graph" className="text-neutral-400 hover:text-neutral-100">← Graph</Link>
         <span className="text-neutral-700">/</span>
-        <Link href="/" className="text-neutral-400 hover:text-neutral-100">Copilot</Link>
+        <Link href="/copilot" className="text-neutral-400 hover:text-neutral-100">Copilot</Link>
         <span className="ml-auto rounded bg-violet-500/15 px-2 py-0.5 text-[11px] font-medium text-violet-300 ring-1 ring-violet-500/30">
           {DOCTYPE_LABEL[doc.docType] ?? doc.docType}
         </span>

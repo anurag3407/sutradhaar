@@ -79,7 +79,7 @@ export default function LessonsPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-5">
       <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
-        <Link href="/" className="text-neutral-400 hover:text-neutral-100">← Copilot</Link>
+        <Link href="/copilot" className="text-neutral-400 hover:text-neutral-100">← Copilot</Link>
         <span className="font-semibold tracking-tight">Lessons Learned</span>
         <span className="rounded bg-orange-500/15 px-1.5 py-0.5 text-[10px] font-medium text-orange-300 ring-1 ring-orange-500/30">Failure Intelligence</span>
         <button onClick={runScan} disabled={busy} className="ml-auto rounded-lg bg-orange-600 px-3 py-1 text-sm font-medium text-white hover:bg-orange-500 disabled:opacity-40">

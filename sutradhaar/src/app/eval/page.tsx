@@ -47,7 +47,7 @@ export default function EvalPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-5">
       <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
-        <Link href="/" className="text-neutral-400 hover:text-neutral-100">← Copilot</Link>
+        <Link href="/copilot" className="text-neutral-400 hover:text-neutral-100">← Copilot</Link>
         <span className="font-semibold tracking-tight">Eval Dashboard</span>
         <span className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${data.meta.kind === "live" ? "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30" : "bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/30"}`}>
           {data.meta.kind === "live" ? "live run" : "sample run"}

@@ -36,7 +36,7 @@ export default function CompliancePage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-5">
       <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
-        <Link href="/" className="text-neutral-400 hover:text-neutral-100">← Copilot</Link>
+        <Link href="/copilot" className="text-neutral-400 hover:text-neutral-100">← Copilot</Link>
         <span className="font-semibold tracking-tight">Compliance</span>
         <span className="rounded bg-pink-500/15 px-1.5 py-0.5 text-[10px] font-medium text-pink-300 ring-1 ring-pink-500/30">OISD · PESO · Factory Act</span>
       </div>

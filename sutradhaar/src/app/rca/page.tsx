@@ -90,7 +90,7 @@ export default function RCAPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-5">
       <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
-        <Link href="/" className="text-neutral-400 hover:text-neutral-100">← Copilot</Link>
+        <Link href="/copilot" className="text-neutral-400 hover:text-neutral-100">← Copilot</Link>
         <span className="font-semibold tracking-tight">RCA Agent</span>
         <span className="rounded bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-medium text-sky-300 ring-1 ring-sky-500/30">Maintenance Intelligence</span>
         {src && <span className={`rounded px-1.5 py-0.5 text-[10px] ${src === "live" ? "bg-emerald-500/15 text-emerald-300" : "bg-amber-500/15 text-amber-300"}`}>{src}</span>}
